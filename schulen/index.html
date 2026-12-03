@@ -180,6 +180,8 @@ html[data-aud="lernen"] [data-for]:not([data-for~="lernen"]),
 html[data-aud="schule"] [data-for]:not([data-for~="schule"]){display:none}
 
 .bar .right{display:flex;align-items:center;gap:10px}
+.bloglink{font:600 13px var(--sans);color:var(--dim);padding:8px 6px;transition:color .2s}
+.bloglink:hover{color:var(--ink)}
 .sos{font:600 13px var(--sans);color:var(--accent);border:1px solid rgba(201,168,120,.5);padding:8px 14px;border-radius:999px;white-space:nowrap;transition:background .2s,color .2s}
 .sos:hover{background:var(--accent);color:var(--accent-ink)}
 
@@ -247,10 +249,10 @@ h1{max-width:13ch}
 <nav aria-label="Hauptnavigation" class="nav">
 <a href="#leistungen"><span data-de="">Angebot</span><span data-en="">Services</span></a>
 <a href="#faq"><span data-de="">Fragen</span><span data-en="">FAQ</span></a>
-<a href="../blog/">Blog</a>
 <a href="#kontakt"><span data-de="">Kontakt</span><span data-en="">Contact</span></a>
 </nav>
 <div class="right">
+<a class="bloglink" href="../blog/">Blog</a>
 <a class="sos" href="../gehackt/"><span data-de="">Gehackt?</span><span data-en="">Hacked?</span></a>
 <button aria-label="Sprache wechseln / switch language" class="lang" id="lang"><b>DE</b> / EN</button>
 </div>
