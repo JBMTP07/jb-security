@@ -250,7 +250,7 @@ h1{max-width:13ch}
 <a href="#kontakt"><span data-de="">Kontakt</span><span data-en="">Contact</span></a>
 </nav>
 <div class="right">
-<a class="sos" href="#gehackt"><span data-de="">Gehackt?</span><span data-en="">Hacked?</span></a>
+<a class="sos" href="../gehackt/"><span data-de="">Gehackt?</span><span data-en="">Hacked?</span></a>
 <button aria-label="Sprache wechseln / switch language" class="lang" id="lang"><b>DE</b> / EN</button>
 </div>
 </div>
@@ -262,6 +262,7 @@ h1{max-width:13ch}
 <p class="kicker"><span data-de="">Penetration Testing · Hilfe · Unterricht</span><span data-en="">Penetration testing · help · teaching</span></p>
 
 <h1><span data-de="">Werde selbst <em>Hacker</em>.</span><span data-en="">Become a <em>hacker</em> yourself.</span></h1>
+
 
 <div class="switch">
 <span class="lbl" id="audlbl"><span data-de="">Für wen?</span><span data-en="">For whom?</span></span>
@@ -281,6 +282,7 @@ h1{max-width:13ch}
 <a class="btn s" href="#leistungen"><span data-de="">Was ich anbiete</span><span data-en="">What I offer</span></a>
 </div>
 </div>
+
 
 </div>
 <figure class="portrait">
@@ -349,26 +351,7 @@ h1{max-width:13ch}
 </div>
 </section>
 
-<section id="gehackt">
-<div class="wrap sosbox">
-<div>
-<p class="eyebrow"><span data-de="">Notfall</span><span data-en="">Emergency</span></p>
-<h2><span data-de="">Gehackt? Erst atmen. Dann das hier.</span><span data-en="">Hacked? Breathe first. Then this.</span></h2>
-<p class="sub"><span data-de="">Fünf Schritte für die ersten Minuten. Wenn du danach nicht weiterkommst oder lieber gleich jemanden dabeihaben willst: melde dich. <b>Die Soforthilfe kostet dich aktuell nichts.</b> Je früher, desto mehr lässt sich retten.</span><span data-en="">Five steps for the first minutes. If you're stuck afterwards or would rather have someone with you straight away: get in touch. <b>First aid currently costs you nothing.</b> The sooner, the more can be saved.</span></p>
-<div class="cta">
-<a class="btn p" href="tel:+4915144957240"><span data-de="">Anrufen</span><span data-en="">Call</span></a>
-<a class="btn wa" href="https://wa.me/4915144957240" rel="noopener" target="_blank">WhatsApp</a>
-</div>
-</div>
-<ol class="todo">
-<li><span><b><span data-de="">Nichts löschen.</span><span data-en="">Don't delete anything.</span></b> <span data-de="">Mach Screenshots von allem, was seltsam aussieht.</span><span data-en="">Take screenshots of everything that looks odd.</span></span></li>
-<li><span><b><span data-de="">Zuerst das E-Mail-Passwort ändern.</span><span data-en="">Change your email password first.</span></b> <span data-de="">Von einem anderen, sauberen Gerät. Wer dein Postfach hat, setzt alle anderen Passwörter zurück.</span><span data-en="">From a different, clean device. Whoever has your inbox can reset every other password.</span></span></li>
-<li><span><b><span data-de="">Zwei-Faktor einschalten.</span><span data-en="">Turn on two-factor.</span></b> <span data-de="">Und in jedem Account „alle Geräte abmelden“.</span><span data-en="">And "sign out all devices" in every account.</span></span></li>
-<li><span><b><span data-de="">Geht es um Geld: Bank anrufen.</span><span data-en="">If money is involved: call your bank.</span></b> <span data-de="">Karten sperren über den Sperr-Notruf 116 116.</span><span data-en="">Block cards via the German emergency line 116 116.</span></span></li>
-<li><span><b><span data-de="">Anzeige erstatten.</span><span data-en="">File a report.</span></b> <span data-de="">Geht auch online über die Onlinewache deines Bundeslands.</span><span data-en="">Also possible online via your state's police portal.</span></span></li>
-</ol>
-</div>
-</section>
+
 <section id="faq">
 <div class="wrap">
 <p class="eyebrow"><span data-de="">Fragen</span><span data-en="">FAQ</span></p>
@@ -399,6 +382,7 @@ h1{max-width:13ch}
 
 
 <a class="btn p" href="mailto:josefbasner@proton.me?subject=Anfrage%20Lernen&amp;body=Hallo%20Josef%2C%0A%0AWas%20ich%20lernen%20will%20%28Hacken%2C%20IT-Nachhilfe%2C%20Thema/Klasse%29%3A%0AMein%20Stand%20bisher%3A%0A%0AViele%20Gr%C3%BC%C3%9Fe"><span data-de="">E-Mail schreiben</span><span data-en="">Write an email</span></a>
+
 
 <a class="btn wa" href="https://wa.me/4915144957240" rel="noopener" target="_blank">WhatsApp</a>
 <a class="btn s" href="tel:+4915144957240"><span data-de="">Anrufen</span><span data-en="">Call</span></a>
@@ -441,7 +425,7 @@ h1{max-width:13ch}
     for(var j=0;j<v.length;j++){v[j].hidden=v[j].getAttribute('data-lvl')!=lvl}
     r.hidden=false;
   })}
-  var m={'#privat':'privat/','#lernen':'lernen/','#schule':'schulen/'}[location.hash];
+  var m={'#privat':'privat/','#lernen':'lernen/','#schule':'schulen/','#gehackt':'gehackt/'}[location.hash];
   if(m&&document.documentElement.getAttribute('data-root')==='1'){location.replace(m)}
 })();
 </script>

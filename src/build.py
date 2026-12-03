@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Baut aus src/template.html die vier Seiten: /, /privat/, /lernen/, /schulen/.
+"""Baut aus src/template.html die Seiten: /, /privat/, /lernen/, /schulen/, /gehackt/.
 
 Aufruf im Repo-Hauptordner:  python3 src/build.py
 Braucht: pip install beautifulsoup4
@@ -38,6 +38,12 @@ PAGES = {
         desc="Kostenlos und ehrenamtlich: Vorträge für Klassen, Fortbildung fürs Kollegium und Elternabende zu KI, Phishing und Sicherheit im Netz. "
              "In Mecklenburg-Vorpommern.",
     ),
+    "gehackt": dict(
+        dir="gehackt/",
+        title="Gehackt? Erst atmen. Fünf Sofort-Schritte und kostenlose Soforthilfe — JB Security",
+        desc="Account gekapert, auf Phishing geklickt, Betrüger am Telefon? Fünf Schritte für die ersten Minuten "
+             "und direkte Hilfe per Anruf oder WhatsApp. Die Soforthilfe ist aktuell kostenlos.",
+    ),
 }
 
 
@@ -55,7 +61,7 @@ def build(aud, page):
             el.decompose()
 
     # Umschalter: aktive Seite markieren, Links relativ setzen
-    for a in soup.select(".seg a"):
+    for a in soup.select(".seg a"):  # die Notfallseite steht nicht im Umschalter
         target = PAGES[a["data-set"]]["dir"]
         a["href"] = (depth + target) or "./"
         if a["data-set"] == aud:
@@ -67,7 +73,7 @@ def build(aud, page):
         for el in soup.select("[href], [src]"):
             attr = "href" if el.has_attr("href") else "src"
             v = el[attr]
-            if v.startswith(("assets/", "impressum.html", "datenschutz.html")):
+            if v.startswith(("assets/", "impressum.html", "datenschutz.html", "gehackt/")):
                 el[attr] = depth + v
             elif v == "./" and "logo" in el.get("class", []):
                 el[attr] = depth

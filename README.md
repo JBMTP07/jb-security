@@ -8,10 +8,10 @@ Live: <https://jb-security.de/>
 
 ## Aufbau
 
-Vier Seiten aus einer Vorlage:
+Fünf Seiten aus einer Vorlage:
 
-- `/` Firmen · `/privat/` Privatleute · `/lernen/` Hacken lernen & Nachhilfe · `/schulen/` Schultalks
-- **Geändert wird nur `src/template.html`.** Die vier `index.html` werden daraus erzeugt, nicht von Hand bearbeiten.
+- `/` Firmen · `/privat/` Privatleute · `/lernen/` Hacken lernen & Nachhilfe · `/schulen/` Schultalks · `/gehackt/` Notfall-Seite
+- **Geändert wird nur `src/template.html`.** Die `index.html`-Dateien werden daraus erzeugt, nicht von Hand bearbeiten.
 - `data-for="firma privat"` an einem Block legt fest, auf welchen Seiten er erscheint. Ohne `data-for`: überall.
 
 Nach jeder Änderung:

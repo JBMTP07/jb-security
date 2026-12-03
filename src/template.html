@@ -245,12 +245,12 @@ h1{max-width:13ch}
   <div class="wrap">
     <a class="logo" href="./" aria-label="JB Security">JB <em>Security</em></a>
     <nav class="nav" aria-label="Hauptnavigation">
-      <a href="#leistungen"><span data-de>Angebot</span><span data-en>Services</span></a>
-      <a href="#faq"><span data-de>Fragen</span><span data-en>FAQ</span></a>
+      <a data-for="firma privat lernen schule" href="#leistungen"><span data-de>Angebot</span><span data-en>Services</span></a>
+      <a data-for="firma privat lernen schule" href="#faq"><span data-de>Fragen</span><span data-en>FAQ</span></a>
       <a href="#kontakt"><span data-de>Kontakt</span><span data-en>Contact</span></a>
     </nav>
     <div class="right">
-      <a class="sos" href="#gehackt"><span data-de>Gehackt?</span><span data-en>Hacked?</span></a>
+      <a class="sos" href="gehackt/"><span data-de>Gehackt?</span><span data-en>Hacked?</span></a>
       <button class="lang" id="lang" aria-label="Sprache wechseln / switch language"><b>DE</b> / EN</button>
     </div>
   </div>
@@ -263,9 +263,10 @@ h1{max-width:13ch}
       <p class="kicker"><span data-de>Penetration Testing · Hilfe · Unterricht</span><span data-en>Penetration testing · help · teaching</span></p>
       <h1 data-for="firma privat"><span data-de>Warum du einen <em>Hacker</em> brauchst.</span><span data-en>Why you need a <em>hacker</em>.</span></h1>
       <h1 data-for="lernen"><span data-de>Werde selbst <em>Hacker</em>.</span><span data-en>Become a <em>hacker</em> yourself.</span></h1>
+      <h1 data-for="gehackt"><span data-de>Gehackt? Erst <em>atmen</em>.</span><span data-en>Hacked? <em>Breathe</em> first.</span></h1>
       <h1 data-for="schule"><span data-de>Ein <em>Hacker</em> im Klassen&shy;zimmer.</span><span data-en>A <em>hacker</em> in the classroom.</span></h1>
 
-      <div class="switch">
+      <div class="switch" data-for="firma privat lernen schule">
         <span class="lbl" id="audlbl"><span data-de>Für wen?</span><span data-en>For whom?</span></span>
         <nav class="seg" aria-labelledby="audlbl">
           <a data-set="firma" href="./"><span data-de>Firmen</span><span data-en>Businesses</span></a>
@@ -299,6 +300,14 @@ h1{max-width:13ch}
         </div>
       </div>
 
+      <div data-for="gehackt">
+        <p class="lede"><span data-de>Dann die fünf Schritte weiter unten. Wenn du nicht weiterkommst oder lieber gleich jemanden dabeihaben willst: melde dich. <b>Die Soforthilfe kostet dich aktuell nichts.</b></span><span data-en>Then the five steps below. If you get stuck or would rather have someone with you straight away: get in touch. <b>First aid currently costs you nothing.</b></span></p>
+        <div class="cta">
+          <a class="btn p" href="tel:+4915144957240"><span data-de>Anrufen</span><span data-en>Call</span></a>
+          <a class="btn wa" href="https://wa.me/4915144957240" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+
       <div data-for="schule">
         <p class="lede"><span data-de>Seit 2024 erkläre ich Schülerinnen, Schülern und Lehrkräften, wie KI, Phishing und Betrug im Netz funktionieren. So, dass es hängen bleibt. <b>Und ohne dass danach jemand das Schul-WLAN ausprobiert. Hoffentlich.</b></span><span data-en>Since 2024 I've been explaining to students and teachers how AI, phishing and online fraud work. In a way that sticks. <b>And without anyone trying out the school Wi-Fi afterwards. Hopefully.</b></span></p>
         <div class="cta">
@@ -308,14 +317,14 @@ h1{max-width:13ch}
       </div>
     </div>
 
-    <figure class="portrait">
+    <figure class="portrait" data-for="firma privat lernen schule">
       <img src="assets/josef.webp" width="820" height="669" alt="Josef Basner">
       <figcaption><b>Josef Basner</b><span data-de>Pentester · 20+ verifizierte Funde</span><span data-en>Pentester · 20+ verified findings</span></figcaption>
     </figure>
   </div>
 </section>
 
-<section class="factsec">
+<section class="factsec" data-for="firma privat lernen schule">
   <div class="wrap">
     <div data-for="firma">
       <div class="facts">
@@ -379,7 +388,7 @@ h1{max-width:13ch}
   </div>
 </section>
 
-<section id="leistungen">
+<section id="leistungen" data-for="firma privat lernen schule">
   <div class="wrap">
     <p class="eyebrow"><span data-de>Leistungen</span><span data-en>Services</span></p>
 
@@ -400,7 +409,7 @@ h1{max-width:13ch}
       <div class="body grid c3">
         <article class="card"><h3><span data-de>Sicherheitscheck zuhause</span><span data-en>Home security check</span></h3><p><span data-de>Router, WLAN, Smart Home, Kameras, Rechner. Ich finde, was offen steht, und wir schließen es gemeinsam.</span><span data-en>Router, Wi-Fi, smart home, cameras, computers. I find what's open and we close it together.</span></p></article>
         <article class="card"><h3>Account-Check</h3><p><span data-de>Geleakte Daten, Passwörter, Zwei-Faktor, E-Mail, Social Media. Einmal gründlich, damit du nicht bei jeder Phishing-Mail ins Grübeln kommst.</span><span data-en>Leaked data, passwords, two-factor, email, social media. Once, thoroughly, so every phishing email stops making you wonder.</span></p></article>
-        <article class="card urgent"><h3><span data-de>Hilfe nach einem Hack</span><span data-en>Help after a hack</span></h3><p><span data-de>Account weg, auf Phishing geklickt, Betrüger am Telefon gehabt. Melde dich früh: je schneller, desto mehr lässt sich retten. Wie das passieren konnte, klären wir danach. Aktuell kostenlos.</span><span data-en>Account gone, clicked on phishing, had a scammer on the phone. Get in touch early: the sooner, the more can be saved. How it happened is a question for afterwards. Currently free.</span></p><a class="more" href="tel:+4915144957240">+49 151 4495 7240</a></article>
+        <article class="card urgent"><h3><span data-de>Hilfe nach einem Hack</span><span data-en>Help after a hack</span></h3><p><span data-de>Account weg, auf Phishing geklickt, Betrüger am Telefon gehabt. Melde dich früh: je schneller, desto mehr lässt sich retten. Wie das passieren konnte, klären wir danach. Aktuell kostenlos.</span><span data-en>Account gone, clicked on phishing, had a scammer on the phone. Get in touch early: the sooner, the more can be saved. How it happened is a question for afterwards. Currently free.</span></p><a class="more" href="gehackt/"><span data-de>Zu den Sofort-Schritten</span><span data-en>To the first-aid steps</span></a></article>
       </div>
     </div>
 
@@ -495,16 +504,12 @@ h1{max-width:13ch}
   </div>
 </section>
 
-<section id="gehackt">
+<section id="schritte" data-for="gehackt">
   <div class="wrap sosbox">
     <div>
-      <p class="eyebrow"><span data-de>Notfall</span><span data-en>Emergency</span></p>
-      <h2><span data-de>Gehackt? Erst atmen. Dann das hier.</span><span data-en>Hacked? Breathe first. Then this.</span></h2>
-      <p class="sub"><span data-de>Fünf Schritte für die ersten Minuten. Wenn du danach nicht weiterkommst oder lieber gleich jemanden dabeihaben willst: melde dich. <b>Die Soforthilfe kostet dich aktuell nichts.</b> Je früher, desto mehr lässt sich retten.</span><span data-en>Five steps for the first minutes. If you're stuck afterwards or would rather have someone with you straight away: get in touch. <b>First aid currently costs you nothing.</b> The sooner, the more can be saved.</span></p>
-      <div class="cta">
-        <a class="btn p" href="tel:+4915144957240"><span data-de>Anrufen</span><span data-en>Call</span></a>
-        <a class="btn wa" href="https://wa.me/4915144957240" target="_blank" rel="noopener">WhatsApp</a>
-      </div>
+      <p class="eyebrow"><span data-de>Die ersten Minuten</span><span data-en>The first minutes</span></p>
+      <h2><span data-de>Fünf Schritte. In dieser Reihenfolge.</span><span data-en>Five steps. In this order.</span></h2>
+      <p class="sub"><span data-de>Je früher, desto mehr lässt sich retten. Wenn du mich dazuholst, klären wir zuerst, was betroffen ist, holen deine Zugänge zurück und sichern sie ab. Falls nötig, sichern wir Belege für Bank und Polizei.</span><span data-en>The sooner, the more can be saved. If you bring me in, we first work out what's affected, get your access back and secure it. If needed, we preserve evidence for your bank and the police.</span></p>
     </div>
     <ol class="todo">
       <li><span><b><span data-de>Nichts löschen.</span><span data-en>Don't delete anything.</span></b> <span data-de>Mach Screenshots von allem, was seltsam aussieht.</span><span data-en>Take screenshots of everything that looks odd.</span></span></li>
@@ -516,7 +521,7 @@ h1{max-width:13ch}
   </div>
 </section>
 
-<section id="faq">
+<section id="faq" data-for="firma privat lernen schule">
   <div class="wrap">
     <p class="eyebrow"><span data-de>Fragen</span><span data-en>FAQ</span></p>
     <h2><span data-de>Was alle fragen. Zu Recht.</span><span data-en>What everyone asks. Rightly.</span></h2>
@@ -548,6 +553,7 @@ h1{max-width:13ch}
         <a class="btn p" data-for="privat" href="mailto:josefbasner@proton.me?subject=Anfrage%20%28privat%29&amp;body=Hallo%20Josef%2C%0A%0AWorum%20geht%20es%20%28Sicherheitscheck%20zuhause%2C%20Account-Check%2C%20Hilfe%20nach%20Hack%29%3A%0A%0AViele%20Gr%C3%BC%C3%9Fe"><span data-de>E-Mail schreiben</span><span data-en>Write an email</span></a>
         <a class="btn p" data-for="lernen" href="mailto:josefbasner@proton.me?subject=Anfrage%20Lernen&amp;body=Hallo%20Josef%2C%0A%0AWas%20ich%20lernen%20will%20%28Hacken%2C%20IT-Nachhilfe%2C%20Thema/Klasse%29%3A%0AMein%20Stand%20bisher%3A%0A%0AViele%20Gr%C3%BC%C3%9Fe"><span data-de>E-Mail schreiben</span><span data-en>Write an email</span></a>
         <a class="btn p" data-for="schule" href="mailto:josefbasner@proton.me?subject=Anfrage%20Schultalk&amp;body=Hallo%20Josef%2C%0A%0ASchule%3A%0AFormat%20%28Klasse%2C%20Kollegium%2C%20Elternabend%29%3A%0AWunschtermin%3A%0A%0AViele%20Gr%C3%BC%C3%9Fe"><span data-de>E-Mail schreiben</span><span data-en>Write an email</span></a>
+        <a class="btn p" data-for="gehackt" href="mailto:josefbasner@proton.me?subject=Hilfe%20nach%20Hack&amp;body=Hallo%20Josef%2C%0A%0AWas%20ist%20passiert%3A%0AWelche%20Accounts%20oder%20Ger%C3%A4te%20sind%20betroffen%3A%0ASeit%20wann%3A%0A%0AViele%20Gr%C3%BC%C3%9Fe"><span data-de>E-Mail schreiben</span><span data-en>Write an email</span></a>
         <a class="btn wa" href="https://wa.me/4915144957240" target="_blank" rel="noopener">WhatsApp</a>
         <a class="btn s" href="tel:+4915144957240"><span data-de>Anrufen</span><span data-en>Call</span></a>
       </div>
@@ -591,7 +597,7 @@ h1{max-width:13ch}
     for(var j=0;j<v.length;j++){v[j].hidden=v[j].getAttribute('data-lvl')!=lvl}
     r.hidden=false;
   })}
-  var m={'#privat':'privat/','#lernen':'lernen/','#schule':'schulen/'}[location.hash];
+  var m={'#privat':'privat/','#lernen':'lernen/','#schule':'schulen/','#gehackt':'gehackt/'}[location.hash];
   if(m&&document.documentElement.getAttribute('data-root')==='1'){location.replace(m)}
 })();
 </script>
