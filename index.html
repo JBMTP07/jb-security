@@ -1,19 +1,20 @@
-<!doctype html>
-<html lang="de" data-aud="firma">
+<!DOCTYPE html>
+
+<html data-root="1" lang="de">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Warum du einen Hacker brauchst — JB Security</title>
-<meta name="description" content="Penetration Testing für Firmen und Privatleute, Hilfe nach einem Hack, Hacken lernen, IT-Nachhilfe und Schultalks. Mit Vertrag, Bericht und besseren Manieren als die Konkurrenz.">
-<meta name="theme-color" content="#0d0e10">
-<link rel="canonical" href="https://jb-security.de/">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Warum du einen Hacker brauchst — JB Security">
-<meta property="og:description" content="Penetration Testing für Firmen und Privatleute. Mit Vertrag, Bericht und besseren Manieren als die Konkurrenz.">
-<meta property="og:url" content="https://jb-security.de/">
-<meta property="og:image" content="https://jb-security.de/assets/og.png">
-<link rel="preconnect" href="https://fonts.bunny.net">
-<link href="https://fonts.bunny.net/css?family=instrument-serif:400,400i|manrope:400,500,600,700&display=swap" rel="stylesheet">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<title>Warum du einen Hacker brauchst — JB Security | Penetration Testing</title>
+<meta content="Penetration Testing für Unternehmen: Web-App, API, Onlineshop, Netzwerk und Active Directory. Von Hand geprüft, mit Bericht und konkreter Lösung. Mecklenburg-Vorpommern und remote." name="description"/>
+<meta content="#0d0e10" name="theme-color"/>
+<link href="https://jb-security.de/" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="Warum du einen Hacker brauchst — JB Security | Penetration Testing" property="og:title"/>
+<meta content="Penetration Testing für Unternehmen: Web-App, API, Onlineshop, Netzwerk und Active Directory. Von Hand geprüft, mit Bericht und konkreter Lösung. Mecklenburg-Vorpommern und remote." property="og:description"/>
+<meta content="https://jb-security.de/" property="og:url"/>
+<meta content="https://jb-security.de/assets/og.png" property="og:image"/>
+<link href="https://fonts.bunny.net" rel="preconnect"/>
+<link href="https://fonts.bunny.net/css?family=instrument-serif:400,400i|manrope:400,500,600,700&amp;display=swap" rel="stylesheet"/>
 <style>
 :root{
   --bg:#0d0e10; --surface:#14161a; --surface2:#191c21;
@@ -62,9 +63,9 @@ h1 em{font-style:italic;color:var(--accent)}
 .switch{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:40px}
 .switch .lbl{font-size:14px;color:var(--mute)}
 .seg{display:inline-flex;padding:4px;border:1px solid var(--line2);border-radius:999px;background:var(--surface)}
-.seg button{font:600 14px var(--sans);color:var(--dim);background:transparent;border:0;padding:10px 20px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s}
-.seg button:hover{color:var(--ink)}
-.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.seg a{font:600 14px var(--sans);color:var(--dim);padding:10px 20px;border-radius:999px;transition:background .2s,color .2s}
+.seg a:hover{color:var(--ink)}
+.seg a[aria-current="page"]{background:var(--ink);color:var(--bg)}
 .lede{max-width:600px;margin-top:28px;font-size:clamp(17px,2vw,20px);line-height:1.6;color:var(--dim)}
 .lede b{color:var(--ink);font-weight:500}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
@@ -195,8 +196,8 @@ html[data-aud="schule"] [data-for]:not([data-for~="schule"]){display:none}
 }
 h1{max-width:13ch}
 .seg{flex-wrap:wrap;border-radius:26px}
-.seg button{padding:10px 18px}
-@media(max-width:420px){.seg button{padding:9px 14px;font-size:13px}}
+.seg a{padding:10px 18px}
+@media(max-width:420px){.seg a{padding:9px 14px;font-size:13px}}
 .facts{margin-top:56px}
 
 .promise{margin-top:40px;border:1px solid rgba(201,168,120,.4);border-radius:14px;padding:32px;max-width:760px;background:var(--surface)}
@@ -217,314 +218,235 @@ h1{max-width:13ch}
 .factsec{padding:0 0 64px}
 .factsec .facts{margin-top:0;border-top:0}
 .factsec .src{margin-top:26px}
+
+/* Selbsttest */
+.quiz{max-width:760px;border-top:1px solid var(--line)}
+.q{border-bottom:1px solid var(--line);padding:20px 0;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.q .ql{font-size:17px;color:var(--ink);max-width:520px}
+.yn{display:flex;gap:8px;flex:none;margin-left:auto}
+.yn label{cursor:pointer}
+.yn input{position:absolute;opacity:0;pointer-events:none}
+.yn label>span{display:block;font:600 14px var(--sans);color:var(--dim);border:1px solid var(--line2);border-radius:999px;padding:9px 18px;transition:background .2s,color .2s,border-color .2s}
+.yn label:hover>span{border-color:var(--accent)}
+.yn input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.yn input:focus-visible+span{outline:2px solid var(--accent);outline-offset:3px}
+@media(max-width:620px){.q{flex-direction:column;align-items:flex-start;gap:14px}.yn{margin-left:0}}
+.result{margin-top:32px;border:1px solid rgba(201,168,120,.4);border-radius:14px;padding:32px;background:var(--surface)}
+.result .score{font-family:var(--serif);font-size:30px;line-height:1.2;margin-bottom:12px}
+.result .score #score{color:var(--accent)}
+.result .verdict{color:var(--dim);font-size:16px}
+.result .cta{margin-top:22px}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
-
 <header class="bar">
-  <div class="wrap">
-    <a class="logo" href="./" aria-label="JB Security">JB <em>Security</em></a>
-    <nav class="nav" aria-label="Hauptnavigation">
-      <a href="#leistungen"><span data-de>Angebot</span><span data-en>Services</span></a>
-      <a href="#faq"><span data-de>Fragen</span><span data-en>FAQ</span></a>
-      <a href="#kontakt"><span data-de>Kontakt</span><span data-en>Contact</span></a>
-    </nav>
-    <div class="right">
-      <a class="sos" href="#gehackt"><span data-de>Gehackt?</span><span data-en>Hacked?</span></a>
-      <button class="lang" id="lang" aria-label="Sprache wechseln / switch language"><b>DE</b> / EN</button>
-    </div>
-  </div>
+<div class="wrap">
+<a aria-label="JB Security" class="logo" href="./">JB <em>Security</em></a>
+<nav aria-label="Hauptnavigation" class="nav">
+<a href="#leistungen"><span data-de="">Angebot</span><span data-en="">Services</span></a>
+<a href="#faq"><span data-de="">Fragen</span><span data-en="">FAQ</span></a>
+<a href="#kontakt"><span data-de="">Kontakt</span><span data-en="">Contact</span></a>
+</nav>
+<div class="right">
+<a class="sos" href="#gehackt"><span data-de="">Gehackt?</span><span data-en="">Hacked?</span></a>
+<button aria-label="Sprache wechseln / switch language" class="lang" id="lang"><b>DE</b> / EN</button>
+</div>
+</div>
 </header>
-
 <main>
 <section class="hero">
-  <div class="wrap hgrid">
-    <div class="htext">
-      <p class="kicker"><span data-de>Penetration Testing · Hilfe · Unterricht</span><span data-en>Penetration testing · help · teaching</span></p>
-      <h1 data-for="firma privat"><span data-de>Warum du einen <em>Hacker</em> brauchst.</span><span data-en>Why you need a <em>hacker</em>.</span></h1>
-      <h1 data-for="lernen"><span data-de>Werde selbst <em>Hacker</em>.</span><span data-en>Become a <em>hacker</em> yourself.</span></h1>
-      <h1 data-for="schule"><span data-de>Ein <em>Hacker</em> im Klassen&shy;zimmer.</span><span data-en>A <em>hacker</em> in the classroom.</span></h1>
+<div class="wrap hgrid">
+<div class="htext">
+<p class="kicker"><span data-de="">Penetration Testing · Hilfe · Unterricht</span><span data-en="">Penetration testing · help · teaching</span></p>
+<h1><span data-de="">Warum du einen <em>Hacker</em> brauchst.</span><span data-en="">Why you need a <em>hacker</em>.</span></h1>
 
-      <div class="switch">
-        <span class="lbl" id="audlbl"><span data-de>Für wen?</span><span data-en>For whom?</span></span>
-        <div class="seg" role="group" aria-labelledby="audlbl">
-          <button type="button" data-set="firma" aria-pressed="true"><span data-de>Firmen</span><span data-en>Businesses</span></button>
-          <button type="button" data-set="privat" aria-pressed="false"><span data-de>Privat</span><span data-en>Individuals</span></button>
-          <button type="button" data-set="lernen" aria-pressed="false"><span data-de>Lernen</span><span data-en>Learning</span></button>
-          <button type="button" data-set="schule" aria-pressed="false"><span data-de>Schulen</span><span data-en>Schools</span></button>
-        </div>
-      </div>
 
-      <div data-for="firma">
-        <p class="lede"><span data-de>Deine Systeme werden längst getestet. Täglich, automatisiert, unbezahlt. Nur schreibt dir bisher niemand einen Bericht dazu. <b>Ich schon. Und ich höre auf, wenn du es sagst.</b></span><span data-en>Your systems are already being tested. Daily, automated, unpaid. It's just that nobody sends you a report afterwards. <b>I do. And I stop when you say so.</b></span></p>
-        <div class="cta">
-          <a class="btn p" href="#kontakt"><span data-de>Unverbindlich anfragen</span><span data-en>Get in touch</span></a>
-          <a class="btn s" href="assets/sample-finding.pdf" target="_blank" rel="noopener"><span data-de>Beispiel-Bericht (PDF)</span><span data-en>Sample report (PDF)</span></a>
-        </div>
-      </div>
+<div class="switch">
+<span class="lbl" id="audlbl"><span data-de="">Für wen?</span><span data-en="">For whom?</span></span>
+<nav aria-labelledby="audlbl" class="seg">
+<a aria-current="page" href="./"><span data-de="">Firmen</span><span data-en="">Businesses</span></a>
+<a href="privat/"><span data-de="">Privat</span><span data-en="">Individuals</span></a>
+<a href="lernen/"><span data-de="">Lernen</span><span data-en="">Learning</span></a>
+<a href="schulen/"><span data-de="">Schulen</span><span data-en="">Schools</span></a>
+</nav>
+</div>
+<div>
+<p class="lede"><span data-de="">Deine Systeme werden längst getestet. Täglich, automatisiert, unbezahlt. Nur schreibt dir bisher niemand einen Bericht dazu. <b>Ich schon. Und ich höre auf, wenn du es sagst.</b></span><span data-en="">Your systems are already being tested. Daily, automated, unpaid. It's just that nobody sends you a report afterwards. <b>I do. And I stop when you say so.</b></span></p>
+<div class="cta">
+<a class="btn p" href="#kontakt"><span data-de="">Unverbindlich anfragen</span><span data-en="">Get in touch</span></a>
+<a class="btn s" href="assets/sample-finding.pdf" rel="noopener" target="_blank"><span data-de="">Beispiel-Bericht (PDF)</span><span data-en="">Sample report (PDF)</span></a>
+</div>
+</div>
 
-      <div data-for="privat">
-        <p class="lede"><span data-de>Du bist kein Konzern. Deinem Router ist das egal, Betrügern auch. Ich schaue nach, wo bei dir die Tür offen steht, und mache sie mit dir zu. <b>Ohne Vortrag über dein Passwort.</b></span><span data-en>You're not a corporation. Your router doesn't care, and neither do scammers. I check where your door is open and close it with you. <b>No lecture about your password.</b></span></p>
-        <div class="cta">
-          <a class="btn p" href="#kontakt"><span data-de>Unverbindlich anfragen</span><span data-en>Get in touch</span></a>
-          <a class="btn s" href="#gehackt"><span data-de>Gerade gehackt worden?</span><span data-en>Just got hacked?</span></a>
-        </div>
-      </div>
 
-      <div data-for="lernen">
-        <p class="lede"><span data-de>Vom ersten Terminal-Befehl bis zum ersten eigenen Fund. Für Schüler, Azubis, Quereinsteiger und alle, die wissen wollen, wie das wirklich geht. <b>Ich zeige dir den Weg, den ich selbst gegangen bin. Nur mit weniger Umwegen.</b></span><span data-en>From the first terminal command to your first own finding. For students, trainees, career changers and anyone who wants to know how it really works. <b>I'll show you the path I took myself. Just with fewer detours.</b></span></p>
-        <div class="cta">
-          <a class="btn p" href="#kontakt"><span data-de>Unverbindlich anfragen</span><span data-en>Get in touch</span></a>
-          <a class="btn s" href="#leistungen"><span data-de>Was ich anbiete</span><span data-en>What I offer</span></a>
-        </div>
-      </div>
 
-      <div data-for="schule">
-        <p class="lede"><span data-de>Seit 2024 erkläre ich Schülerinnen, Schülern und Lehrkräften, wie KI, Phishing und Betrug im Netz funktionieren. So, dass es hängen bleibt. <b>Und ohne dass danach jemand das Schul-WLAN ausprobiert. Hoffentlich.</b></span><span data-en>Since 2024 I've been explaining to students and teachers how AI, phishing and online fraud work. In a way that sticks. <b>And without anyone trying out the school Wi-Fi afterwards. Hopefully.</b></span></p>
-        <div class="cta">
-          <a class="btn p" href="#kontakt"><span data-de>Termin anfragen</span><span data-en>Request a date</span></a>
-          <a class="btn s" href="#leistungen"><span data-de>Formate ansehen</span><span data-en>See formats</span></a>
-        </div>
-      </div>
-    </div>
-
-    <figure class="portrait">
-      <img src="assets/josef.webp" width="820" height="669" alt="Josef Basner">
-      <figcaption><b>Josef Basner</b><span data-de>Pentester · 20+ verifizierte Funde</span><span data-en>Pentester · 20+ verified findings</span></figcaption>
-    </figure>
-  </div>
+</div>
+<figure class="portrait">
+<img alt="Josef Basner" height="669" src="assets/josef.webp" width="820"/>
+<figcaption><b>Josef Basner</b><span data-de="">Pentester · 20+ verifizierte Funde</span><span data-en="">Pentester · 20+ verified findings</span></figcaption>
+</figure>
+</div>
 </section>
-
 <section class="factsec">
-  <div class="wrap">
-    <div data-for="firma">
-      <div class="facts">
-        <div class="fact"><div class="n">67 %</div><div class="l"><span data-de>der Unternehmen wurden nachweislich angegriffen¹</span><span data-en>of companies were verifiably attacked¹</span></div></div>
-        <div class="fact"><div class="n">211 Mrd. €</div><div class="l"><span data-de>Schaden in einem Jahr, vorsichtig gerechnet¹</span><span data-en>damage in a single year, conservatively¹</span></div></div>
-        <div class="fact"><div class="n">57 %</div><div class="l"><span data-de>nennen falsch konfigurierte IT als Grund für den Schaden¹</span><span data-en>cite misconfigured IT as the reason for the damage¹</span></div></div>
-      </div>
-      <p class="src">¹ <span data-de>Bitkom, Studie Wirtschaftsschutz, August 2026, 1.003 befragte Unternehmen in Deutschland.</span><span data-en>Bitkom economic-protection study, August 2026, 1,003 companies surveyed in Germany.</span> <a href="https://www.bitkom.org/Presse/Presseinformation/Angriffe-auf-deutsche-Wirtschaft-Spur-auslaendische-Geheimdienste" target="_blank" rel="noopener"><span data-de>Quelle</span><span data-en>Source</span></a></p>
-    </div>
-    <div class="facts" data-for="privat">
-      <div class="fact"><div class="n"><span data-de>Kein</span><span data-en>No</span></div><div class="l"><span data-de>Fachchinesisch. Du bekommst es so erklärt, dass du es weitererzählen kannst.</span><span data-en>jargon. You get it explained so you can pass it on.</span></div></div>
-      <div class="fact"><div class="n"><span data-de>Kein</span><span data-en>No</span></div><div class="l"><span data-de>Verkaufsgespräch. Erst zuhören, dann ein Angebot.</span><span data-en>sales pitch. Listening first, then a quote.</span></div></div>
-      <div class="fact"><div class="n"><span data-de>Kein</span><span data-en>No</span></div><div class="l"><span data-de>Urteil. Auch nicht, wenn das Passwort der Name vom Hund ist.</span><span data-en>judgement. Not even if the password is the dog's name.</span></div></div>
-    </div>
-    <div class="facts" data-for="lernen">
-      <div class="fact"><div class="n">20+</div><div class="l"><span data-de>verifizierte Funde in echten Systemen, bis CVSS 9.9</span><span data-en>verified findings in real systems, up to CVSS 9.9</span></div></div>
-      <div class="fact"><div class="n">2020</div><div class="l"><span data-de>seitdem aktiv auf HackerOne und Bugcrowd</span><span data-en>active on HackerOne and Bugcrowd since then</span></div></div>
-      <div class="fact"><div class="n">Security+</div><div class="l"><span data-de>CompTIA-zertifiziert, weitere in Arbeit</span><span data-en>CompTIA certified, more in progress</span></div></div>
-    </div>
-    <div class="facts" data-for="schule">
-      <div class="fact"><div class="n">8</div><div class="l"><span data-de>Schulen seit 2024</span><span data-en>schools since 2024</span></div></div>
-      <div class="fact"><div class="n"><span data-de>Für</span><span data-en>For</span></div><div class="l"><span data-de>Klassen, Kollegien und Eltern</span><span data-en>classes, staff and parents</span></div></div>
-      <div class="fact"><div class="n"><span data-de>Ohne</span><span data-en>No</span></div><div class="l"><span data-de>erhobenen Zeigefinger. Der wirkt ohnehin nicht.</span><span data-en>finger-wagging. It doesn't work anyway.</span></div></div>
-    </div>
-  </div>
+<div class="wrap">
+<div>
+<div class="facts">
+<div class="fact"><div class="n">67 %</div><div class="l"><span data-de="">der Unternehmen wurden nachweislich angegriffen¹</span><span data-en="">of companies were verifiably attacked¹</span></div></div>
+<div class="fact"><div class="n">211 Mrd. €</div><div class="l"><span data-de="">Schaden in einem Jahr, vorsichtig gerechnet¹</span><span data-en="">damage in a single year, conservatively¹</span></div></div>
+<div class="fact"><div class="n">57 %</div><div class="l"><span data-de="">nennen falsch konfigurierte IT als Grund für den Schaden¹</span><span data-en="">cite misconfigured IT as the reason for the damage¹</span></div></div>
+</div>
+<p class="src">¹ <span data-de="">Bitkom, Studie Wirtschaftsschutz, August 2026, 1.003 befragte Unternehmen in Deutschland.</span><span data-en="">Bitkom economic-protection study, August 2026, 1,003 companies surveyed in Germany.</span> <a href="https://www.bitkom.org/Presse/Presseinformation/Angriffe-auf-deutsche-Wirtschaft-Spur-auslaendische-Geheimdienste" rel="noopener" target="_blank"><span data-de="">Quelle</span><span data-en="">Source</span></a></p>
+</div>
+
+
+
+</div>
 </section>
+<section id="warum">
+<div class="wrap">
+<div>
+<p class="eyebrow"><span data-de="">Das Problem</span><span data-en="">The problem</span></p>
+<h2><span data-de="">Ein Scanner findet, was jeder kennt. Angreifer suchen den Rest.</span><span data-en="">A scanner finds what everyone knows. Attackers look for the rest.</span></h2>
+<p class="sub"><span data-de="">Automatische Scans prüfen bekannte Lücken in bekannter Software. Das ist nützlich und reicht nicht. Die teuren Fehler stecken in der Logik: drei harmlose Kleinigkeiten, die zusammen einen Vollzugriff ergeben.</span><span data-en="">Automated scans check known flaws in known software. Useful, and not enough. The expensive mistakes sit in the logic: three harmless details that add up to full access.</span></p>
+<div class="body">
+<table class="cmp">
+<thead><tr><th scope="col"></th><th scope="col">Scanner</th><th scope="col"><span data-de="">Ich</span><span data-en="">Me</span></th></tr></thead>
+<tbody>
+<tr><th scope="row"><span data-de="">Bekannte Lücken, veraltete Software</span><span data-en="">Known flaws, outdated software</span></th><td><span data-de="">Ja</span><span data-en="">Yes</span></td><td class="me"><span data-de="">Ja</span><span data-en="">Yes</span></td></tr>
+<tr><th scope="row"><span data-de="">Versteht Preise, Gutscheine, Rollen</span><span data-en="">Understands prices, vouchers, roles</span></th><td><span data-de="">Nein</span><span data-en="">No</span></td><td class="me"><span data-de="">Ja</span><span data-en="">Yes</span></td></tr>
+<tr><th scope="row"><span data-de="">Fremde Kundendaten über eine geänderte ID</span><span data-en="">Other customers' data via a changed ID</span></th><td><span data-de="">Nein</span><span data-en="">No</span></td><td class="me"><span data-de="">Ja</span><span data-en="">Yes</span></td></tr>
+<tr><th scope="row"><span data-de="">Kleine Fehler zu einer Kette verbinden</span><span data-en="">Chaining small bugs together</span></th><td><span data-de="">Nein</span><span data-en="">No</span></td><td class="me"><span data-de="">Ja</span><span data-en="">Yes</span></td></tr>
+<tr><th scope="row"><span data-de="">Ergebnis</span><span data-en="">Result</span></th><td><span data-de="">400 Warnungen</span><span data-en="">400 warnings</span></td><td class="me"><span data-de="">Sortiert, mit Lösung</span><span data-en="">Prioritised, with fixes</span></td></tr>
+</tbody>
+</table>
+<p class="aside"><span data-de="">„Uns greift doch keiner an“ ist ein völlig verständlicher Satz. Angreifer lesen nur leider keine Firmennamen. Sie probieren Türklinken.</span><span data-en="">"Nobody would attack us" is a perfectly reasonable thing to say. Sadly attackers don't read company names. They try door handles.</span></p>
+</div>
+</div>
 
-<section id="warum" data-for="firma privat">
-  <div class="wrap">
-    <div data-for="firma">
-      <p class="eyebrow"><span data-de>Das Problem</span><span data-en>The problem</span></p>
-      <h2><span data-de>Ein Scanner findet, was jeder kennt. Angreifer suchen den Rest.</span><span data-en>A scanner finds what everyone knows. Attackers look for the rest.</span></h2>
-      <p class="sub"><span data-de>Automatische Scans prüfen bekannte Lücken in bekannter Software. Das ist nützlich und reicht nicht. Die teuren Fehler stecken in der Logik: drei harmlose Kleinigkeiten, die zusammen einen Vollzugriff ergeben.</span><span data-en>Automated scans check known flaws in known software. Useful, and not enough. The expensive mistakes sit in the logic: three harmless details that add up to full access.</span></p>
-      <div class="body">
-        <table class="cmp">
-          <thead><tr><th scope="col"></th><th scope="col">Scanner</th><th scope="col"><span data-de>Ich</span><span data-en>Me</span></th></tr></thead>
-          <tbody>
-            <tr><th scope="row"><span data-de>Bekannte Lücken, veraltete Software</span><span data-en>Known flaws, outdated software</span></th><td><span data-de>Ja</span><span data-en>Yes</span></td><td class="me"><span data-de>Ja</span><span data-en>Yes</span></td></tr>
-            <tr><th scope="row"><span data-de>Versteht Preise, Gutscheine, Rollen</span><span data-en>Understands prices, vouchers, roles</span></th><td><span data-de>Nein</span><span data-en>No</span></td><td class="me"><span data-de>Ja</span><span data-en>Yes</span></td></tr>
-            <tr><th scope="row"><span data-de>Fremde Kundendaten über eine geänderte ID</span><span data-en>Other customers' data via a changed ID</span></th><td><span data-de>Nein</span><span data-en>No</span></td><td class="me"><span data-de>Ja</span><span data-en>Yes</span></td></tr>
-            <tr><th scope="row"><span data-de>Kleine Fehler zu einer Kette verbinden</span><span data-en>Chaining small bugs together</span></th><td><span data-de>Nein</span><span data-en>No</span></td><td class="me"><span data-de>Ja</span><span data-en>Yes</span></td></tr>
-            <tr><th scope="row"><span data-de>Ergebnis</span><span data-en>Result</span></th><td><span data-de>400 Warnungen</span><span data-en>400 warnings</span></td><td class="me"><span data-de>Sortiert, mit Lösung</span><span data-en>Prioritised, with fixes</span></td></tr>
-          </tbody>
-        </table>
-        <p class="aside"><span data-de>„Uns greift doch keiner an“ ist ein völlig verständlicher Satz. Angreifer lesen nur leider keine Firmennamen. Sie probieren Türklinken.</span><span data-en>"Nobody would attack us" is a perfectly reasonable thing to say. Sadly attackers don't read company names. They try door handles.</span></p>
-      </div>
-    </div>
-
-    <div data-for="privat">
-      <p class="eyebrow"><span data-de>Das Problem</span><span data-en>The problem</span></p>
-      <h2><span data-de>Drei Dinge, die vermutlich gerade stimmen.</span><span data-en>Three things that are probably true right now.</span></h2>
-      <div class="body">
-        <ol class="truths">
-          <li><span><span data-de>Ein Passwort von dir schützt mehr als einen Account.</span><span data-en>One of your passwords protects more than one account.</span></span></li>
-          <li><span><span data-de>Dein Router hat seit dem Einrichten kein Update gesehen.</span><span data-en>Your router hasn't seen an update since you set it up.</span></span></li>
-          <li><span><span data-de>Es gibt einen alten Account, an den du dich nicht erinnerst. Andere schon.</span><span data-en>There's an old account you don't remember. Others do.</span></span></li>
-        </ol>
-        <p class="aside"><span data-de>Nichts davon ist peinlich. Alles davon ist lösbar, meistens an einem Nachmittag.</span><span data-en>None of this is embarrassing. All of it is fixable, usually in an afternoon.</span></p>
-      </div>
-    </div>
-  </div>
+</div>
 </section>
-
 <section id="leistungen">
-  <div class="wrap">
-    <p class="eyebrow"><span data-de>Leistungen</span><span data-en>Services</span></p>
+<div class="wrap">
+<p class="eyebrow"><span data-de="">Leistungen</span><span data-en="">Services</span></p>
+<div>
+<h2><span data-de="">Ich breche bei dir ein. Mit Vertrag.</span><span data-en="">I break in. With a contract.</span></h2>
+<p class="sub"><span data-de="">Für kleine und mittlere Unternehmen, Onlineshops, Praxen, Kanzleien und Agenturen, die wissen wollen, was sie ihren Kunden da eigentlich ausliefern.</span><span data-en="">For small and mid-sized companies, online shops, practices, law firms, and agencies who'd like to know what they're actually shipping to clients.</span></p>
+<div class="body grid c2">
+<article class="card"><h3><span data-de="">Web-App &amp; API</span><span data-en="">Web app &amp; API</span></h3><p><span data-de="">Login, Rollen, Schnittstellen, Uploads. Ich suche die Fehler, die in keiner Checkliste stehen, vor allem dort, wo die Logik deiner Anwendung nachgibt.</span><span data-en="">Login, roles, endpoints, uploads. I look for the flaws that aren't on any checklist, especially where your application's logic gives way.</span></p></article>
+<article class="card"><h3><span data-de="">Onlineshop-Check</span><span data-en="">Online shop check</span></h3><p><span data-de="">Bestellen für 0 €, fremde Bestellungen einsehen, Gutscheine endlos einlösen. Falls das bei dir geht, erfährst du es besser von mir.</span><span data-en="">Ordering for €0, viewing other people's orders, redeeming vouchers forever. If that works on your shop, better to hear it from me.</span></p></article>
+<article class="card"><h3><span data-de="">Netzwerk &amp; Active Directory</span><span data-en="">Network &amp; Active Directory</span></h3><p><span data-de="">Was von außen sichtbar ist. Und wie weit jemand kommt, nachdem ein Kollege auf den falschen Link geklickt hat. Erfahrungsgemäß: weiter als gedacht.</span><span data-en="">What's visible from outside. And how far someone gets after a colleague clicks the wrong link. In my experience: further than expected.</span></p></article>
+<article class="card"><h3><span data-de="">Awareness-Schulung</span><span data-en="">Awareness training</span></h3><p><span data-de="">Phishing, KI-Betrug, Anrufe vom falschen Chef. Echte Beispiele statt Folienmarathon. Niemand muss am Ende ein Quiz bestehen.</span><span data-en="">Phishing, AI fraud, calls from the fake boss. Real examples instead of a slide marathon. Nobody has to pass a quiz at the end.</span></p></article>
+</div>
+</div>
 
-    <div data-for="firma">
-      <h2><span data-de>Ich breche bei dir ein. Mit Vertrag.</span><span data-en>I break in. With a contract.</span></h2>
-      <p class="sub"><span data-de>Für kleine und mittlere Unternehmen, Onlineshops, Praxen, Kanzleien und Agenturen, die wissen wollen, was sie ihren Kunden da eigentlich ausliefern.</span><span data-en>For small and mid-sized companies, online shops, practices, law firms, and agencies who'd like to know what they're actually shipping to clients.</span></p>
-      <div class="body grid c2">
-        <article class="card"><h3><span data-de>Web-App &amp; API</span><span data-en>Web app &amp; API</span></h3><p><span data-de>Login, Rollen, Schnittstellen, Uploads. Ich suche die Fehler, die in keiner Checkliste stehen, vor allem dort, wo die Logik deiner Anwendung nachgibt.</span><span data-en>Login, roles, endpoints, uploads. I look for the flaws that aren't on any checklist, especially where your application's logic gives way.</span></p></article>
-        <article class="card"><h3><span data-de>Onlineshop-Check</span><span data-en>Online shop check</span></h3><p><span data-de>Bestellen für 0 €, fremde Bestellungen einsehen, Gutscheine endlos einlösen. Falls das bei dir geht, erfährst du es besser von mir.</span><span data-en>Ordering for €0, viewing other people's orders, redeeming vouchers forever. If that works on your shop, better to hear it from me.</span></p></article>
-        <article class="card"><h3><span data-de>Netzwerk &amp; Active Directory</span><span data-en>Network &amp; Active Directory</span></h3><p><span data-de>Was von außen sichtbar ist. Und wie weit jemand kommt, nachdem ein Kollege auf den falschen Link geklickt hat. Erfahrungsgemäß: weiter als gedacht.</span><span data-en>What's visible from outside. And how far someone gets after a colleague clicks the wrong link. In my experience: further than expected.</span></p></article>
-        <article class="card"><h3><span data-de>Awareness-Schulung</span><span data-en>Awareness training</span></h3><p><span data-de>Phishing, KI-Betrug, Anrufe vom falschen Chef. Echte Beispiele statt Folienmarathon. Niemand muss am Ende ein Quiz bestehen.</span><span data-en>Phishing, AI fraud, calls from the fake boss. Real examples instead of a slide marathon. Nobody has to pass a quiz at the end.</span></p></article>
-      </div>
-    </div>
 
-    <div data-for="privat">
-      <h2><span data-de>Einmal aufräumen. Danach Ruhe.</span><span data-en>One proper clean-up. Then peace.</span></h2>
-      <p class="sub"><span data-de>Vor Ort in Mecklenburg-Vorpommern oder aus der Ferne. Ich teste nur, was dir gehört.</span><span data-en>On site in Mecklenburg-Vorpommern or remotely. I only test what belongs to you.</span></p>
-      <div class="body grid c3">
-        <article class="card"><h3><span data-de>Sicherheitscheck zuhause</span><span data-en>Home security check</span></h3><p><span data-de>Router, WLAN, Smart Home, Kameras, Rechner. Ich finde, was offen steht, und wir schließen es gemeinsam.</span><span data-en>Router, Wi-Fi, smart home, cameras, computers. I find what's open and we close it together.</span></p></article>
-        <article class="card"><h3>Account-Check</h3><p><span data-de>Geleakte Daten, Passwörter, Zwei-Faktor, E-Mail, Social Media. Einmal gründlich, damit du nicht bei jeder Phishing-Mail ins Grübeln kommst.</span><span data-en>Leaked data, passwords, two-factor, email, social media. Once, thoroughly, so every phishing email stops making you wonder.</span></p></article>
-        <article class="card urgent"><h3><span data-de>Hilfe nach einem Hack</span><span data-en>Help after a hack</span></h3><p><span data-de>Account weg, auf Phishing geklickt, Betrüger am Telefon gehabt. Melde dich früh: je schneller, desto mehr lässt sich retten. Wie das passieren konnte, klären wir danach.</span><span data-en>Account gone, clicked on phishing, had a scammer on the phone. Get in touch early: the sooner, the more can be saved. How it happened is a question for afterwards.</span></p><a class="more" href="tel:+4915144957240">+49 151 4495 7240</a></article>
-      </div>
-    </div>
 
-    <div data-for="lernen">
-      <h2><span data-de>Ich erkläre es, bis es klickt.</span><span data-en>I explain it until it clicks.</span></h2>
-      <p class="sub"><span data-de>Einzeln oder in kleinen Gruppen. Vor Ort in Mecklenburg-Vorpommern oder per Videocall.</span><span data-en>One-to-one or in small groups. On site in Mecklenburg-Vorpommern or by video call.</span></p>
-      <div class="body grid c2">
-        <article class="card"><h3><span data-de>Hacken lernen</span><span data-en>Learn hacking</span></h3><p><span data-de>Vom ersten Terminal-Befehl bis zum ersten eigenen Fund. Wir üben in Laboren, die dafür gebaut sind: HackTheBox, TryHackMe, eigene Testsysteme. Auf Wunsch mit Einstieg in Bug Bounty oder Vorbereitung auf Security+.</span><span data-en>From the first terminal command to your first own finding. We practise in labs built for it: HackTheBox, TryHackMe, your own test systems. If you like, with an introduction to bug bounty or Security+ prep.</span></p></article>
-        <article class="card"><h3><span data-de>IT-Nachhilfe</span><span data-en>IT tutoring</span></h3><p><span data-de>Informatik in der Schule, Abi-Vorbereitung, Berufsschule, Ausbildung. Netzwerke, Programmieren, Linux, Datenbanken. Auch das Kapitel, bei dem der Lehrer selbst kurz ins Buch schauen musste.</span><span data-en>Computer science at school, exam prep, vocational school, apprenticeships. Networking, programming, Linux, databases. Including the chapter your teacher had to look up too.</span></p></article>
-      </div>
-      <div class="promise">
-        <h3><span data-de>Am Geld scheitert es nicht.</span><span data-en>Money won't be the reason.</span></h3>
-        <p><span data-de>Ich weiß, wie es ist, einen Traum zu haben und kein Geld. Lernen sollte daran nicht scheitern.</span><span data-en>I know what it's like to have a dream and no money. Learning shouldn't fail because of that.</span></p>
-        <p><span data-de>Sag mir ehrlich, wie es bei dir aussieht, und wir finden einen fairen Weg. Egal, wie es finanziell gerade steht.</span><span data-en>Tell me honestly where you stand and we'll find a fair way. Whatever your finances look like right now.</span></p>
-      </div>
-      <div class="body">
-        <ol class="truths">
-          <li><span><span data-de>Du musst kein Mathegenie sein.</span><span data-en>You don't need to be a maths genius.</span></span></li>
-          <li><span><span data-de>Du brauchst keinen Kapuzenpulli.</span><span data-en>You don't need a hoodie.</span></span></li>
-          <li><span><span data-de>Du brauchst Geduld. Daran führt leider nichts vorbei.</span><span data-en>You need patience. Sadly there's no way around that.</span></span></li>
-        </ol>
-      </div>
-    </div>
-
-    <div data-for="schule">
-      <h2><span data-de>Drei Formate. Alle ohne Folienschlacht.</span><span data-en>Three formats. None of them a slide marathon.</span></h2>
-      <p class="sub"><span data-de>Inhalt und Ton passe ich an das Publikum an. Eine fünfte Klasse hört anders zu als ein Kollegium am Freitagnachmittag.</span><span data-en>I adapt content and tone to the audience. A fifth-grade class listens differently from teaching staff on a Friday afternoon.</span></p>
-      <div class="body grid c3">
-        <article class="card"><h3><span data-de>Talk für Klassen</span><span data-en>Talk for classes</span></h3><p><span data-de>Wie KI-Chatbots funktionieren und wo sie danebenliegen. Phishing, Betrugsmaschen, sichere Accounts. Mit echten Beispielen und viel Zeit für Fragen.</span><span data-en>How AI chatbots work and where they get it wrong. Phishing, scams, secure accounts. With real examples and plenty of time for questions.</span></p></article>
-        <article class="card"><h3><span data-de>Fortbildung fürs Kollegium</span><span data-en>Staff training</span></h3><p><span data-de>Was KI-Werkzeuge können, was sie nur behaupten, und woran man die Phishing-Mail an die Schuladresse erkennt, bevor jemand klickt.</span><span data-en>What AI tools can do, what they only claim to, and how to spot the phishing email to the school address before anyone clicks.</span></p></article>
-        <article class="card"><h3><span data-de>Elternabend</span><span data-en>Parents' evening</span></h3><p><span data-de>Was Kinder online tun, was ihnen dort begegnet und was Eltern tatsächlich in der Hand haben. Sachlich, ohne Panik.</span><span data-en>What children do online, what they run into there and what parents can actually do about it. Factual, no panic.</span></p></article>
-      </div>
-    </div>
-  </div>
+</div>
 </section>
-
-<section id="ablauf" data-for="firma privat">
-  <div class="wrap">
-    <p class="eyebrow"><span data-de>Ablauf</span><span data-en>Process</span></p>
-    <h2><span data-de>Vier Schritte. Keiner davon ist spannend, und das ist Absicht.</span><span data-en>Four steps. None of them exciting, on purpose.</span></h2>
-    <div class="body">
-      <ol class="steps">
-        <li><h3><span data-de>Gespräch</span><span data-en>Conversation</span></h3><p><span data-de>Wir klären, worum es geht und was tabu ist. Danach bekommst du ein Angebot mit einer Zahl drin.</span><span data-en>We work out what it's about and what's off limits. Then you get a quote with an actual number in it.</span></p></li>
-        <li><h3><span data-de>Schriftliche Freigabe</span><span data-en>Written sign-off</span></h3><p><span data-de>Ziele, Zeitfenster, Notfallkontakt. Alles unterschrieben, bevor ich etwas anfasse. Das unterscheidet mich von den anderen.</span><span data-en>Targets, time windows, emergency contact. All signed before I touch anything. That's what separates me from the others.</span></p></li>
-        <li><h3><span data-de>Der Test</span><span data-en>The test</span></h3><p><span data-de>Von Hand, nach OWASP und MITRE ATT&amp;CK. Taucht etwas Kritisches auf, erfährst du es sofort und nicht im Anhang.</span><span data-en>By hand, following OWASP and MITRE ATT&amp;CK. If something critical turns up, you hear right away, not in an appendix.</span></p></li>
-        <li><h3><span data-de>Bericht &amp; Nachtest</span><span data-en>Report &amp; retest</span></h3><p><span data-de>Jeder Fund mit Nachweis, Einstufung und konkreter Lösung. Für Privatleute in normalem Deutsch. Nach der Behebung prüfe ich nach.</span><span data-en>Every finding with proof, rating and a concrete fix. In plain language for individuals. After the fix, I check again.</span></p></li>
-      </ol>
-    </div>
-  </div>
+<section id="ablauf">
+<div class="wrap">
+<p class="eyebrow"><span data-de="">Ablauf</span><span data-en="">Process</span></p>
+<h2><span data-de="">Vier Schritte. Keiner davon ist spannend, und das ist Absicht.</span><span data-en="">Four steps. None of them exciting, on purpose.</span></h2>
+<div class="body">
+<ol class="steps">
+<li><h3><span data-de="">Gespräch</span><span data-en="">Conversation</span></h3><p><span data-de="">Wir klären, worum es geht und was tabu ist. Danach bekommst du ein Angebot mit einer Zahl drin.</span><span data-en="">We work out what it's about and what's off limits. Then you get a quote with an actual number in it.</span></p></li>
+<li><h3><span data-de="">Schriftliche Freigabe</span><span data-en="">Written sign-off</span></h3><p><span data-de="">Ziele, Zeitfenster, Notfallkontakt. Alles unterschrieben, bevor ich etwas anfasse. Das unterscheidet mich von den anderen.</span><span data-en="">Targets, time windows, emergency contact. All signed before I touch anything. That's what separates me from the others.</span></p></li>
+<li><h3><span data-de="">Der Test</span><span data-en="">The test</span></h3><p><span data-de="">Von Hand, nach OWASP und MITRE ATT&amp;CK. Taucht etwas Kritisches auf, erfährst du es sofort und nicht im Anhang.</span><span data-en="">By hand, following OWASP and MITRE ATT&amp;CK. If something critical turns up, you hear right away, not in an appendix.</span></p></li>
+<li><h3><span data-de="">Bericht &amp; Nachtest</span><span data-en="">Report &amp; retest</span></h3><p><span data-de="">Jeder Fund mit Nachweis, Einstufung und konkreter Lösung. Für Privatleute in normalem Deutsch. Nach der Behebung prüfe ich nach.</span><span data-en="">Every finding with proof, rating and a concrete fix. In plain language for individuals. After the fix, I check again.</span></p></li>
+</ol>
+</div>
+</div>
 </section>
-
-<section id="beweis" data-for="firma privat lernen">
-  <div class="wrap proof">
-    <div>
-      <p class="eyebrow"><span data-de>Aus der Praxis</span><span data-en>From practice</span></p>
-      <h2><span data-de>Vom Kontaktformular zum Vollzugriff. In unter einer Minute.</span><span data-en>From contact form to full access. In under a minute.</span></h2>
-      <p class="sub"><span data-de>Vier unscheinbare Fehler, hintereinander ausgenutzt. Einzeln hätte ein Scanner jeden davon als „mittel“ eingestuft. Oder übersehen. Anonymisierter Auszug aus einem echten Bug-Bounty-Bericht.</span><span data-en>Four unremarkable flaws, used one after another. On their own a scanner would have rated each "medium". Or missed it. Anonymised excerpt from a real bug-bounty report.</span></p>
-      <div class="meta"><span class="chip">CVSS 9.9</span><span class="chip"><span data-de>Behoben</span><span data-en>Patched</span></span><span class="chip"><span data-de>20+ verifizierte Funde seit 2020</span><span data-en>20+ verified findings since 2020</span></span></div>
-      <a class="link" href="assets/sample-finding.pdf" target="_blank" rel="noopener"><span data-de>Ganzen Bericht lesen (PDF)</span><span data-en>Read the full report (PDF)</span></a>
-    </div>
-    <ol class="chain">
-      <li><b>SQL Injection</b><span class="d"><span data-de>Öffentliches Formular, ohne Anmeldung</span><span data-en>Public form, no login needed</span></span></li>
-      <li><b>Stored XSS</b><span class="d"><span data-de>Sitzung eines Administrators übernommen</span><span data-en>Administrator session taken over</span></span></li>
-      <li><b>Template Injection</b><span class="d"><span data-de>Berichtsgenerator führt fremden Code aus</span><span data-en>Report generator executes foreign code</span></span></li>
-      <li><b><span data-de>Vollzugriff auf den Server</span><span data-en>Full access to the server</span></b><span class="d">uid=0 (root)</span></li>
-    </ol>
-  </div>
+<section id="beweis">
+<div class="wrap proof">
+<div>
+<p class="eyebrow"><span data-de="">Aus der Praxis</span><span data-en="">From practice</span></p>
+<h2><span data-de="">Vom Kontaktformular zum Vollzugriff. In unter einer Minute.</span><span data-en="">From contact form to full access. In under a minute.</span></h2>
+<p class="sub"><span data-de="">Vier unscheinbare Fehler, hintereinander ausgenutzt. Einzeln hätte ein Scanner jeden davon als „mittel“ eingestuft. Oder übersehen. Anonymisierter Auszug aus einem echten Bug-Bounty-Bericht.</span><span data-en="">Four unremarkable flaws, used one after another. On their own a scanner would have rated each "medium". Or missed it. Anonymised excerpt from a real bug-bounty report.</span></p>
+<div class="meta"><span class="chip">CVSS 9.9</span><span class="chip"><span data-de="">Behoben</span><span data-en="">Patched</span></span><span class="chip"><span data-de="">20+ verifizierte Funde seit 2020</span><span data-en="">20+ verified findings since 2020</span></span></div>
+<a class="link" href="assets/sample-finding.pdf" rel="noopener" target="_blank"><span data-de="">Ganzen Bericht lesen (PDF)</span><span data-en="">Read the full report (PDF)</span></a>
+</div>
+<ol class="chain">
+<li><b>SQL Injection</b><span class="d"><span data-de="">Öffentliches Formular, ohne Anmeldung</span><span data-en="">Public form, no login needed</span></span></li>
+<li><b>Stored XSS</b><span class="d"><span data-de="">Sitzung eines Administrators übernommen</span><span data-en="">Administrator session taken over</span></span></li>
+<li><b>Template Injection</b><span class="d"><span data-de="">Berichtsgenerator führt fremden Code aus</span><span data-en="">Report generator executes foreign code</span></span></li>
+<li><b><span data-de="">Vollzugriff auf den Server</span><span data-en="">Full access to the server</span></b><span class="d">uid=0 (root)</span></li>
+</ol>
+</div>
 </section>
 
 <section id="gehackt">
-  <div class="wrap sosbox">
-    <div>
-      <p class="eyebrow"><span data-de>Notfall</span><span data-en>Emergency</span></p>
-      <h2><span data-de>Gehackt? Erst atmen. Dann das hier.</span><span data-en>Hacked? Breathe first. Then this.</span></h2>
-      <p class="sub"><span data-de>Fünf Schritte für die ersten Minuten. Wenn du danach nicht weiterkommst oder lieber gleich jemanden dabeihaben willst: melde dich. Je früher, desto mehr lässt sich retten.</span><span data-en>Five steps for the first minutes. If you're stuck afterwards or would rather have someone with you straight away: get in touch. The sooner, the more can be saved.</span></p>
-      <div class="cta">
-        <a class="btn p" href="tel:+4915144957240"><span data-de>Anrufen</span><span data-en>Call</span></a>
-        <a class="btn wa" href="https://wa.me/4915144957240" target="_blank" rel="noopener">WhatsApp</a>
-      </div>
-    </div>
-    <ol class="todo">
-      <li><span><b><span data-de>Nichts löschen.</span><span data-en>Don't delete anything.</span></b> <span data-de>Mach Screenshots von allem, was seltsam aussieht.</span><span data-en>Take screenshots of everything that looks odd.</span></span></li>
-      <li><span><b><span data-de>Zuerst das E-Mail-Passwort ändern.</span><span data-en>Change your email password first.</span></b> <span data-de>Von einem anderen, sauberen Gerät. Wer dein Postfach hat, setzt alle anderen Passwörter zurück.</span><span data-en>From a different, clean device. Whoever has your inbox can reset every other password.</span></span></li>
-      <li><span><b><span data-de>Zwei-Faktor einschalten.</span><span data-en>Turn on two-factor.</span></b> <span data-de>Und in jedem Account „alle Geräte abmelden“.</span><span data-en>And "sign out all devices" in every account.</span></span></li>
-      <li><span><b><span data-de>Geht es um Geld: Bank anrufen.</span><span data-en>If money is involved: call your bank.</span></b> <span data-de>Karten sperren über den Sperr-Notruf 116 116.</span><span data-en>Block cards via the German emergency line 116 116.</span></span></li>
-      <li><span><b><span data-de>Anzeige erstatten.</span><span data-en>File a report.</span></b> <span data-de>Geht auch online über die Onlinewache deines Bundeslands.</span><span data-en>Also possible online via your state's police portal.</span></span></li>
-    </ol>
-  </div>
+<div class="wrap sosbox">
+<div>
+<p class="eyebrow"><span data-de="">Notfall</span><span data-en="">Emergency</span></p>
+<h2><span data-de="">Gehackt? Erst atmen. Dann das hier.</span><span data-en="">Hacked? Breathe first. Then this.</span></h2>
+<p class="sub"><span data-de="">Fünf Schritte für die ersten Minuten. Wenn du danach nicht weiterkommst oder lieber gleich jemanden dabeihaben willst: melde dich. Je früher, desto mehr lässt sich retten.</span><span data-en="">Five steps for the first minutes. If you're stuck afterwards or would rather have someone with you straight away: get in touch. The sooner, the more can be saved.</span></p>
+<div class="cta">
+<a class="btn p" href="tel:+4915144957240"><span data-de="">Anrufen</span><span data-en="">Call</span></a>
+<a class="btn wa" href="https://wa.me/4915144957240" rel="noopener" target="_blank">WhatsApp</a>
+</div>
+</div>
+<ol class="todo">
+<li><span><b><span data-de="">Nichts löschen.</span><span data-en="">Don't delete anything.</span></b> <span data-de="">Mach Screenshots von allem, was seltsam aussieht.</span><span data-en="">Take screenshots of everything that looks odd.</span></span></li>
+<li><span><b><span data-de="">Zuerst das E-Mail-Passwort ändern.</span><span data-en="">Change your email password first.</span></b> <span data-de="">Von einem anderen, sauberen Gerät. Wer dein Postfach hat, setzt alle anderen Passwörter zurück.</span><span data-en="">From a different, clean device. Whoever has your inbox can reset every other password.</span></span></li>
+<li><span><b><span data-de="">Zwei-Faktor einschalten.</span><span data-en="">Turn on two-factor.</span></b> <span data-de="">Und in jedem Account „alle Geräte abmelden“.</span><span data-en="">And "sign out all devices" in every account.</span></span></li>
+<li><span><b><span data-de="">Geht es um Geld: Bank anrufen.</span><span data-en="">If money is involved: call your bank.</span></b> <span data-de="">Karten sperren über den Sperr-Notruf 116 116.</span><span data-en="">Block cards via the German emergency line 116 116.</span></span></li>
+<li><span><b><span data-de="">Anzeige erstatten.</span><span data-en="">File a report.</span></b> <span data-de="">Geht auch online über die Onlinewache deines Bundeslands.</span><span data-en="">Also possible online via your state's police portal.</span></span></li>
+</ol>
+</div>
 </section>
-
 <section id="faq">
-  <div class="wrap">
-    <p class="eyebrow"><span data-de>Fragen</span><span data-en>FAQ</span></p>
-    <h2><span data-de>Was alle fragen. Zu Recht.</span><span data-en>What everyone asks. Rightly.</span></h2>
-    <div class="body faq">
-      <details data-for="firma privat"><summary><span data-de>Ist das legal?</span><span data-en>Is this legal?</span></summary><p><span data-de>Ja, mit deiner schriftlichen Freigabe. Sie ist der einzige Unterschied zwischen einem Pentest und einer Straftat, deshalb fange ich ohne sie nicht an. Und ich teste nur, was dir gehört.</span><span data-en>Yes, with your written sign-off. It's the only difference between a pentest and a crime, which is why I don't start without it. And I only test what's yours.</span></p></details>
-      <details data-for="firma privat"><summary><span data-de>Geht dabei etwas kaputt?</span><span data-en>Will anything break?</span></summary><p><span data-de>Das Ziel ist der Nachweis, nicht der Stillstand. Riskante Tests sprechen wir vorher ab, die Zeitfenster legst du fest, und es gibt immer einen Notfallkontakt.</span><span data-en>The goal is proof, not downtime. Risky tests are agreed beforehand, you set the time windows, and there's always an emergency contact.</span></p></details>
-      <details data-for="firma privat"><summary><span data-de>Bin ich dafür nicht zu klein?</span><span data-en>Aren't I too small for this?</span></summary><p><span data-de>Angriffe laufen automatisiert und treffen, wer offen ist. Größe spielt dabei keine Rolle, auch wenn das schmeichelhaft wäre. Der Umfang richtet sich nach dir: ein Account-Check ist kein Konzernprojekt.</span><span data-en>Attacks are automated and hit whoever is open. Size doesn't come into it, flattering as that would be. Scope follows you: an account check is not an enterprise project.</span></p></details>
-      <details data-for="firma privat"><summary><span data-de>Was kostet das?</span><span data-en>What does it cost?</span></summary><p><span data-de>Kommt auf den Umfang an, und ja, das sagt jeder. Nach dem ersten Gespräch bekommst du ein festes Angebot. Zur Einordnung: Ein Tag Stillstand kostet die meisten Betriebe mehr.</span><span data-en>Depends on scope, and yes, everyone says that. After the first conversation you get a fixed quote. For perspective: a day of downtime costs most businesses more.</span></p></details>
-      <details data-for="firma privat"><summary><span data-de>Was passiert mit dem, was du findest?</span><span data-en>What happens to what you find?</span></summary><p><span data-de>Es bleibt zwischen uns. Vertraulichkeit wird schriftlich vereinbart, Daten werden nach Projektende gelöscht.</span><span data-en>It stays between us. Confidentiality is agreed in writing, data is deleted once the project ends.</span></p></details>
-      <details data-for="firma privat"><summary><span data-de>Bist du versichert?</span><span data-en>Are you insured?</span></summary><p><span data-de>Ja. IT-Berufshaftpflicht mit ausdrücklicher Pentest-Klausel.</span><span data-en>Yes. Professional IT liability insurance with an explicit penetration-testing clause.</span></p></details>
-      <details data-for="firma"><summary><span data-de>Hilft das bei NIS2, ISO 27001 oder der Cyber-Versicherung?</span><span data-en>Does this help with NIS2, ISO 27001 or cyber insurance?</span></summary><p><span data-de>Regelmäßige Tests werden dort zunehmend erwartet. Der Bericht belegt, dass geprüft und behoben wurde.</span><span data-en>Regular testing is increasingly expected there. The report shows that things were tested and fixed.</span></p></details>
-      <details data-for="lernen"><summary><span data-de>Brauche ich Vorkenntnisse?</span><span data-en>Do I need prior knowledge?</span></summary><p><span data-de>Nein. Einen Rechner, Neugier und die Bereitschaft, drei Stunden an einem Tippfehler zu verzweifeln. Der Rest kommt.</span><span data-en>No. A computer, curiosity and a willingness to despair over a typo for three hours. The rest follows.</span></p></details>
-      <details data-for="lernen"><summary><span data-de>Ist Hacken lernen legal?</span><span data-en>Is learning to hack legal?</span></summary><p><span data-de>Ja. Wir üben in Laboren, die genau dafür gebaut sind, und an Systemen, die dir gehören. Wo die Grenze liegt, lernst du als Erstes.</span><span data-en>Yes. We practise in labs built for exactly this and on systems you own. Where the line is, is the first thing you learn.</span></p></details>
-      <details data-for="lernen"><summary><span data-de>Was kostet das?</span><span data-en>What does it cost?</span></summary><p><span data-de>Auf Anfrage, und nach dem, was für dich machbar ist. Am Geld scheitert es nicht, das ist ernst gemeint.</span><span data-en>On request, and according to what's doable for you. Money won't be the reason, and I mean that.</span></p></details>
-      <details data-for="schule"><summary><span data-de>Für welche Klassenstufen?</span><span data-en>Which year groups?</span></summary><p><span data-de>Für alle, die ein Smartphone haben, also realistisch ab der fünften Klasse. Inhalt und Ton passe ich an.</span><span data-en>Anyone with a smartphone, so realistically from year five. I adapt content and tone.</span></p></details>
-      <details data-for="schule"><summary><span data-de>Was kostet ein Termin?</span><span data-en>What does a session cost?</span></summary><p><span data-de>Sprecht mich an. Am Budget einer Schule ist bisher kein Termin gescheitert.</span><span data-en>Talk to me. No session has failed over a school's budget so far.</span></p></details>
-    </div>
-  </div>
-</section>
+<div class="wrap">
+<p class="eyebrow"><span data-de="">Fragen</span><span data-en="">FAQ</span></p>
+<h2><span data-de="">Was alle fragen. Zu Recht.</span><span data-en="">What everyone asks. Rightly.</span></h2>
+<div class="body faq">
+<details><summary><span data-de="">Ist das legal?</span><span data-en="">Is this legal?</span></summary><p><span data-de="">Ja, mit deiner schriftlichen Freigabe. Sie ist der einzige Unterschied zwischen einem Pentest und einer Straftat, deshalb fange ich ohne sie nicht an. Und ich teste nur, was dir gehört.</span><span data-en="">Yes, with your written sign-off. It's the only difference between a pentest and a crime, which is why I don't start without it. And I only test what's yours.</span></p></details>
+<details><summary><span data-de="">Geht dabei etwas kaputt?</span><span data-en="">Will anything break?</span></summary><p><span data-de="">Das Ziel ist der Nachweis, nicht der Stillstand. Riskante Tests sprechen wir vorher ab, die Zeitfenster legst du fest, und es gibt immer einen Notfallkontakt.</span><span data-en="">The goal is proof, not downtime. Risky tests are agreed beforehand, you set the time windows, and there's always an emergency contact.</span></p></details>
+<details><summary><span data-de="">Bin ich dafür nicht zu klein?</span><span data-en="">Aren't I too small for this?</span></summary><p><span data-de="">Angriffe laufen automatisiert und treffen, wer offen ist. Größe spielt dabei keine Rolle, auch wenn das schmeichelhaft wäre. Der Umfang richtet sich nach dir: ein Account-Check ist kein Konzernprojekt.</span><span data-en="">Attacks are automated and hit whoever is open. Size doesn't come into it, flattering as that would be. Scope follows you: an account check is not an enterprise project.</span></p></details>
+<details><summary><span data-de="">Was kostet das?</span><span data-en="">What does it cost?</span></summary><p><span data-de="">Kommt auf den Umfang an, und ja, das sagt jeder. Nach dem ersten Gespräch bekommst du ein festes Angebot. Zur Einordnung: Ein Tag Stillstand kostet die meisten Betriebe mehr.</span><span data-en="">Depends on scope, and yes, everyone says that. After the first conversation you get a fixed quote. For perspective: a day of downtime costs most businesses more.</span></p></details>
+<details><summary><span data-de="">Was passiert mit dem, was du findest?</span><span data-en="">What happens to what you find?</span></summary><p><span data-de="">Es bleibt zwischen uns. Vertraulichkeit wird schriftlich vereinbart, Daten werden nach Projektende gelöscht.</span><span data-en="">It stays between us. Confidentiality is agreed in writing, data is deleted once the project ends.</span></p></details>
+<details><summary><span data-de="">Bist du versichert?</span><span data-en="">Are you insured?</span></summary><p><span data-de="">Ja. IT-Berufshaftpflicht mit ausdrücklicher Pentest-Klausel.</span><span data-en="">Yes. Professional IT liability insurance with an explicit penetration-testing clause.</span></p></details>
+<details><summary><span data-de="">Hilft das bei NIS2, ISO 27001 oder der Cyber-Versicherung?</span><span data-en="">Does this help with NIS2, ISO 27001 or cyber insurance?</span></summary><p><span data-de="">Regelmäßige Tests werden dort zunehmend erwartet. Der Bericht belegt, dass geprüft und behoben wurde.</span><span data-en="">Regular testing is increasingly expected there. The report shows that things were tested and fixed.</span></p></details>
 
+
+
+
+
+</div>
+</div>
+</section>
 <section class="contact" id="kontakt">
-  <div class="wrap cgrid">
-    <div>
-      <p class="eyebrow"><span data-de>Kontakt</span><span data-en>Contact</span></p>
-      <h2><span data-de>Lieber ich als jemand anderes.</span><span data-en>Better me than someone else.</span></h2>
-      <p class="sub"><span data-de>Schreib kurz, worum es geht. Preise auf Anfrage, Antwort meist innerhalb von 48 Stunden. Ein Verkaufsgespräch musst du nicht befürchten, dafür bin ich zu schlecht darin.</span><span data-en>Tell me briefly what it's about. Pricing on request, replies usually within 48 hours. No need to fear a sales pitch, I'm too bad at those.</span></p>
-      <div class="cta">
-        <a class="btn p" data-for="firma" href="mailto:josefbasner@proton.me?subject=Anfrage%20Pentest%20%28Firma%29&amp;body=Hallo%20Josef%2C%0A%0AFirma%3A%0AWas%20soll%20getestet%20werden%20%28Website%2C%20Shop%2C%20API%2C%20Netzwerk%2C%20Schulung%29%3A%0AWunschzeitraum%3A%0A%0AViele%20Gr%C3%BC%C3%9Fe"><span data-de>E-Mail schreiben</span><span data-en>Write an email</span></a>
-        <a class="btn p" data-for="privat" href="mailto:josefbasner@proton.me?subject=Anfrage%20%28privat%29&amp;body=Hallo%20Josef%2C%0A%0AWorum%20geht%20es%20%28Sicherheitscheck%20zuhause%2C%20Account-Check%2C%20Hilfe%20nach%20Hack%29%3A%0A%0AViele%20Gr%C3%BC%C3%9Fe"><span data-de>E-Mail schreiben</span><span data-en>Write an email</span></a>
-        <a class="btn p" data-for="lernen" href="mailto:josefbasner@proton.me?subject=Anfrage%20Lernen&amp;body=Hallo%20Josef%2C%0A%0AWas%20ich%20lernen%20will%20%28Hacken%2C%20IT-Nachhilfe%2C%20Thema/Klasse%29%3A%0AMein%20Stand%20bisher%3A%0A%0AViele%20Gr%C3%BC%C3%9Fe"><span data-de>E-Mail schreiben</span><span data-en>Write an email</span></a>
-        <a class="btn p" data-for="schule" href="mailto:josefbasner@proton.me?subject=Anfrage%20Schultalk&amp;body=Hallo%20Josef%2C%0A%0ASchule%3A%0AFormat%20%28Klasse%2C%20Kollegium%2C%20Elternabend%29%3A%0AWunschtermin%3A%0A%0AViele%20Gr%C3%BC%C3%9Fe"><span data-de>E-Mail schreiben</span><span data-en>Write an email</span></a>
-        <a class="btn wa" href="https://wa.me/4915144957240" target="_blank" rel="noopener">WhatsApp</a>
-        <a class="btn s" href="tel:+4915144957240"><span data-de>Anrufen</span><span data-en>Call</span></a>
-      </div>
-    </div>
-    <ul class="clist">
-      <li><span class="k">E-Mail</span><a href="mailto:josefbasner@proton.me">josefbasner@proton.me</a></li>
-      <li><span class="k"><span data-de>Telefon</span><span data-en>Phone</span></span><a href="tel:+4915144957240">+49 151 4495 7240</a></li>
-      <li><span class="k">WhatsApp</span><a href="https://wa.me/4915144957240" target="_blank" rel="noopener"><span data-de>gleiche Nummer</span><span data-en>same number</span></a></li>
-      <li><span class="k">LinkedIn</span><a href="https://www.linkedin.com/in/josef-basner-23a3173b2/" target="_blank" rel="noopener">josef-basner</a></li>
-      <li><span class="k"><span data-de>Standort</span><span data-en>Location</span></span><span><span data-de>Mecklenburg-Vorpommern, vor Ort &amp; remote</span><span data-en>Mecklenburg-Vorpommern, on site &amp; remote</span></span></li>
-    </ul>
-  </div>
+<div class="wrap cgrid">
+<div>
+<p class="eyebrow"><span data-de="">Kontakt</span><span data-en="">Contact</span></p>
+<h2><span data-de="">Lieber ich als jemand anderes.</span><span data-en="">Better me than someone else.</span></h2>
+<p class="sub"><span data-de="">Schreib kurz, worum es geht. Preise auf Anfrage, Antwort meist innerhalb von 48 Stunden. Ein Verkaufsgespräch musst du nicht befürchten, dafür bin ich zu schlecht darin.</span><span data-en="">Tell me briefly what it's about. Pricing on request, replies usually within 48 hours. No need to fear a sales pitch, I'm too bad at those.</span></p>
+<div class="cta">
+<a class="btn p" href="mailto:josefbasner@proton.me?subject=Anfrage%20Pentest%20%28Firma%29&amp;body=Hallo%20Josef%2C%0A%0AFirma%3A%0AWas%20soll%20getestet%20werden%20%28Website%2C%20Shop%2C%20API%2C%20Netzwerk%2C%20Schulung%29%3A%0AWunschzeitraum%3A%0A%0AViele%20Gr%C3%BC%C3%9Fe"><span data-de="">E-Mail schreiben</span><span data-en="">Write an email</span></a>
+
+
+
+<a class="btn wa" href="https://wa.me/4915144957240" rel="noopener" target="_blank">WhatsApp</a>
+<a class="btn s" href="tel:+4915144957240"><span data-de="">Anrufen</span><span data-en="">Call</span></a>
+</div>
+</div>
+<ul class="clist">
+<li><span class="k">E-Mail</span><a href="mailto:josefbasner@proton.me">josefbasner@proton.me</a></li>
+<li><span class="k"><span data-de="">Telefon</span><span data-en="">Phone</span></span><a href="tel:+4915144957240">+49 151 4495 7240</a></li>
+<li><span class="k">WhatsApp</span><a href="https://wa.me/4915144957240" rel="noopener" target="_blank"><span data-de="">gleiche Nummer</span><span data-en="">same number</span></a></li>
+<li><span class="k">LinkedIn</span><a href="https://www.linkedin.com/in/josef-basner-23a3173b2/" rel="noopener" target="_blank">josef-basner</a></li>
+<li><span class="k"><span data-de="">Standort</span><span data-en="">Location</span></span><span><span data-de="">Mecklenburg-Vorpommern, vor Ort &amp; remote</span><span data-en="">Mecklenburg-Vorpommern, on site &amp; remote</span></span></li>
+</ul>
+</div>
 </section>
 </main>
-
 <footer>
-  <div class="wrap frow">
-    <span>JB Security · Josef Roland Basner</span>
-    <span><a href="impressum.html">Impressum</a> · <a href="datenschutz.html"><span data-de>Datenschutz</span><span data-en>Privacy</span></a> · © 2026</span>
-  </div>
+<div class="wrap frow">
+<span>JB Security · Josef Roland Basner</span>
+<span><a href="impressum.html">Impressum</a> · <a href="datenschutz.html"><span data-de="">Datenschutz</span><span data-en="">Privacy</span></a> · © 2026</span>
+</div>
 </footer>
-
 <script>
 (function(){
   var h=document.documentElement;
@@ -536,16 +458,18 @@ h1{max-width:13ch}
   lb.addEventListener('click',function(){setLang(h.lang==='de'?'en':'de')});
   setLang(load('jbsec-lang')||((navigator.language||'de').slice(0,2)==='en'?'en':'de'));
 
-  var btns=document.querySelectorAll('.seg button');
-  function setAud(a){
-    h.setAttribute('data-aud',a);
-    for(var i=0;i<btns.length;i++){btns[i].setAttribute('aria-pressed',btns[i].getAttribute('data-set')===a?'true':'false')}
-    store('jbsec-aud',a);
-  }
-  for(var i=0;i<btns.length;i++){btns[i].addEventListener('click',function(){setAud(this.getAttribute('data-set'))})}
-  var auds=['firma','privat','lernen','schule'];var fromHash=auds.indexOf(location.hash.slice(1))>-1?location.hash.slice(1):null;
-  var saved=load('jbsec-aud');
-  setAud(fromHash||(auds.indexOf(saved)>-1?saved:'firma'));
+  var quiz=document.getElementById('quiz');
+  if(quiz){quiz.addEventListener('change',function(){
+    var qs=quiz.querySelectorAll('.q'),done=0,bad=0;
+    for(var i=0;i<qs.length;i++){var c=qs[i].querySelector('input:checked');if(c){done++;if(c.value===qs[i].getAttribute('data-bad'))bad++}}
+    if(done<qs.length)return;
+    var r=document.getElementById('result'),lvl=bad<=1?0:bad<=4?1:2,v=r.querySelectorAll('.verdict');
+    document.getElementById('score').textContent=bad;
+    for(var j=0;j<v.length;j++){v[j].hidden=v[j].getAttribute('data-lvl')!=lvl}
+    r.hidden=false;
+  })}
+  var m={'#privat':'privat/','#lernen':'lernen/','#schule':'schulen/'}[location.hash];
+  if(m&&document.documentElement.getAttribute('data-root')==='1'){location.replace(m)}
 })();
 </script>
 </body>

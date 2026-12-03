@@ -6,37 +6,37 @@ Angebotsseite für **[JB] Security** — Inh. Josef Roland Basner.
 
 Live: <https://jb-security.de/>
 
-## Stack
+## Aufbau
 
-- Static HTML / CSS / vanilla JS — no build, deploys straight to GitHub Pages
-- Three.js r149 (self-hosted in `assets/three.min.js`, no CDN — no third-country IP transfer)
-- Bunny Fonts for typography (GDPR-friendly, no IP logging)
-- Contact via prefilled `mailto:` links — no form backend, no third party
-- DE / EN toggle via `data-i18n` attributes
+Vier Seiten aus einer Vorlage:
 
-## Local dev
+- `/` Firmen · `/privat/` Privatleute · `/lernen/` Hacken lernen & Nachhilfe · `/schulen/` Schultalks
+- **Geändert wird nur `src/template.html`.** Die vier `index.html` werden daraus erzeugt, nicht von Hand bearbeiten.
+- `data-for="firma privat"` an einem Block legt fest, auf welchen Seiten er erscheint. Ohne `data-for`: überall.
+
+Nach jeder Änderung:
+
+```
+pip install beautifulsoup4   # einmalig
+python3 src/build.py
+```
+
+Das schreibt auch `sitemap.xml` und `robots.txt`. Seitentitel und Beschreibungen stehen oben in `src/build.py`.
+
+- `assets/josef.webp` freigestelltes Porträt, `assets/og.png` Vorschaubild beim Teilen
+- `impressum.html` / `datenschutz.html` nutzen noch `styles.css` (alter Look)
+- Schriften über Bunny Fonts, Kontakt über `mailto:`, Telefon und WhatsApp-Link, kein Backend
+
+## Lokal ansehen
 
 ```
 python3 -m http.server 8000
 ```
 
-Open <http://localhost:8000>.
-
-## Structure
-
-- `index.html` — page markup
-- `styles.css` — dark hacker / cyberpunk theme
-- `main.js` — Three.js scene, tilt cards, glitch text, i18n
-- `impressum.html` / `datenschutz.html` — legal pages (§ 5 DDG, Art. 13 GDPR)
-- `assets/three.min.js` — Three.js r149 (self-hosted)
-- `assets/sample-finding.pdf` — anonymized work sample
-
 ## Deployment
 
-Pushed to `main` → GitHub Pages serves from root.
-
-Activate once under **Settings → Pages → Source: Deploy from a branch → main / (root)**.
+Push auf `main` → GitHub Pages liefert aus dem Hauptordner aus.
 
 ## Backup
 
-Die alte Bewerbungsseite liegt im Branch und Tag `backup-2026-12-03`.
+Die alte Bewerbungsseite liegt im Branch `backup-2026-12-03`.

@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+
+<html lang="de">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<title>Werde selbst Hacker: Hacken lernen und IT-Nachhilfe — JB Security</title>
+<meta content="Hacken lernen im 1:1-Mentoring, Einstieg in Bug Bounty, Vorbereitung auf Security+ und IT-Nachhilfe für Schule und Ausbildung. Am Geld scheitert es nicht." name="description"/>
+<meta content="#0d0e10" name="theme-color"/>
+<link href="https://jb-security.de/lernen/" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="Werde selbst Hacker: Hacken lernen und IT-Nachhilfe — JB Security" property="og:title"/>
+<meta content="Hacken lernen im 1:1-Mentoring, Einstieg in Bug Bounty, Vorbereitung auf Security+ und IT-Nachhilfe für Schule und Ausbildung. Am Geld scheitert es nicht." property="og:description"/>
+<meta content="https://jb-security.de/lernen/" property="og:url"/>
+<meta content="https://jb-security.de/assets/og.png" property="og:image"/>
+<link href="https://fonts.bunny.net" rel="preconnect"/>
+<link href="https://fonts.bunny.net/css?family=instrument-serif:400,400i|manrope:400,500,600,700&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#0d0e10; --surface:#14161a; --surface2:#191c21;
+  --ink:#ecebe7; --dim:#a8a7a1; --mute:#85847e;
+  --accent:#c9a878; --accent-ink:#17130c;
+  --line:rgba(236,235,231,.10); --line2:rgba(236,235,231,.18);
+  --serif:"Instrument Serif","Iowan Old Style",Georgia,serif;
+  --sans:"Manrope",-apple-system,"Segoe UI",Roboto,sans-serif;
+  --maxw:1080px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--accent);color:var(--accent-ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 48px}
+@media(max-width:720px){.wrap{padding:0 22px}}
+
+/* language + audience switching */
+[data-en]{display:none}
+html[lang="en"] [data-de]{display:none}
+html[lang="en"] [data-en]{display:revert}
+html[data-aud="firma"] [data-for="privat"],
+html[data-aud="privat"] [data-for="firma"]{display:none}
+
+/* header */
+.bar{position:sticky;top:0;z-index:20;background:rgba(13,14,16,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:68px}
+.logo{font-family:var(--serif);font-size:24px;letter-spacing:.01em;white-space:nowrap}
+.logo em{font-style:italic;color:var(--accent)}
+.nav{display:flex;gap:30px;font-size:14px;font-weight:500;color:var(--dim)}
+.nav a{transition:color .2s}
+.nav a:hover{color:var(--ink)}
+@media(max-width:860px){.nav{display:none}}
+.lang{font:600 12px var(--sans);letter-spacing:.08em;background:transparent;border:1px solid var(--line2);color:var(--mute);padding:8px 12px;border-radius:999px;cursor:pointer;transition:border-color .2s}
+.lang:hover{border-color:var(--accent)}
+.lang b{color:var(--ink);font-weight:600}
+
+/* hero */
+.hero{padding:104px 0 88px;border-bottom:1px solid var(--line)}
+@media(max-width:720px){.hero{padding:64px 0 60px}}
+.kicker{font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(46px,8vw,96px);line-height:1.02;letter-spacing:-.01em;margin:22px 0 0;max-width:14ch;text-wrap:balance}
+h1 em{font-style:italic;color:var(--accent)}
+.switch{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:40px}
+.switch .lbl{font-size:14px;color:var(--mute)}
+.seg{display:inline-flex;padding:4px;border:1px solid var(--line2);border-radius:999px;background:var(--surface)}
+.seg a{font:600 14px var(--sans);color:var(--dim);padding:10px 20px;border-radius:999px;transition:background .2s,color .2s}
+.seg a:hover{color:var(--ink)}
+.seg a[aria-current="page"]{background:var(--ink);color:var(--bg)}
+.lede{max-width:600px;margin-top:28px;font-size:clamp(17px,2vw,20px);line-height:1.6;color:var(--dim)}
+.lede b{color:var(--ink);font-weight:500}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.btn{display:inline-flex;align-items:center;gap:10px;font:600 15px var(--sans);padding:14px 24px;border-radius:999px;border:1px solid transparent;transition:transform .2s,background .2s,border-color .2s}
+.btn.p{background:var(--accent);color:var(--accent-ink)}
+.btn.p:hover{transform:translateY(-1px);background:#d6b888}
+.btn.s{border-color:var(--line2);color:var(--ink)}
+.btn.s:hover{border-color:var(--accent)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:72px;border-top:1px solid var(--line)}
+.fact{padding:26px 28px 0 0}
+.fact + .fact{padding-left:28px;border-left:1px solid var(--line)}
+.fact .n{font-family:var(--serif);font-size:44px;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.fact .l{font-size:14px;color:var(--mute);margin-top:10px;max-width:26ch}
+@media(max-width:720px){
+  .facts{grid-template-columns:1fr;margin-top:52px}
+  .fact,.fact + .fact{padding:20px 0;border-left:0;border-bottom:1px solid var(--line)}
+}
+.src{font-size:12px;color:var(--mute);margin-top:22px}
+.src a{text-decoration:underline;text-underline-offset:3px}
+
+/* sections */
+section{padding:96px 0;border-bottom:1px solid var(--line)}
+@media(max-width:720px){section{padding:64px 0}}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:16px}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(32px,4.6vw,52px);line-height:1.08;letter-spacing:-.005em;max-width:20ch;text-wrap:balance}
+.sub{color:var(--dim);max-width:600px;margin-top:20px;font-size:17px}
+.body{margin-top:48px}
+.aside{margin-top:36px;max-width:640px;font-family:var(--serif);font-style:italic;font-size:22px;line-height:1.4;color:var(--dim)}
+
+/* comparison table */
+table.cmp{width:100%;border-collapse:collapse;font-size:15px}
+.cmp th,.cmp td{padding:16px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.cmp thead th{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.cmp th:first-child,.cmp td:first-child{padding-left:0}
+.cmp tbody th{font-weight:500;color:var(--ink)}
+.cmp td{width:150px;color:var(--mute)}
+.cmp td.me{color:var(--accent);font-weight:600}
+@media(max-width:620px){.cmp{font-size:14px}.cmp td{width:86px}.cmp th,.cmp td{padding:14px 8px}}
+
+/* truths (privat) */
+.truths{list-style:none;counter-reset:t;border-top:1px solid var(--line)}
+.truths li{counter-increment:t;display:grid;grid-template-columns:64px 1fr;align-items:baseline;padding:24px 0;border-bottom:1px solid var(--line);font-family:var(--serif);font-size:clamp(22px,3vw,30px);line-height:1.25}
+.truths li::before{content:counter(t,decimal-leading-zero);font:600 12px var(--sans);letter-spacing:.14em;color:var(--mute)}
+
+/* cards */
+.grid{display:grid;gap:16px}
+.grid.c2{grid-template-columns:repeat(2,1fr)}
+.grid.c3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:860px){.grid.c2,.grid.c3{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:30px;transition:border-color .25s,background .25s}
+.card:hover{border-color:var(--line2);background:var(--surface2)}
+.card h3{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.15;margin-bottom:12px}
+.card p{color:var(--dim);font-size:15px}
+.card.urgent{border-color:rgba(201,168,120,.45)}
+.card .more{display:inline-block;margin-top:16px;font-size:14px;font-weight:600;color:var(--accent)}
+
+/* steps */
+.steps{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line)}
+.steps li{counter-increment:s;padding:28px 28px 0 0}
+.steps li + li{padding-left:28px;border-left:1px solid var(--line)}
+.steps li::before{content:counter(s,decimal-leading-zero);display:block;font:600 12px var(--sans);letter-spacing:.14em;color:var(--accent);margin-bottom:18px}
+.steps h3{font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.15;margin-bottom:10px}
+.steps p{font-size:15px;color:var(--dim)}
+@media(max-width:860px){
+  .steps{grid-template-columns:1fr}
+  .steps li,.steps li + li{padding:24px 0;border-left:0;border-bottom:1px solid var(--line)}
+}
+
+/* proof */
+.proof{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:start}
+@media(max-width:860px){.proof{grid-template-columns:1fr;gap:36px}}
+.chain{list-style:none;counter-reset:c;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:8px 28px}
+.chain li{counter-increment:c;display:grid;grid-template-columns:36px 1fr;gap:4px 0;padding:18px 0;border-bottom:1px solid var(--line)}
+.chain li:last-child{border-bottom:0}
+.chain li::before{content:counter(c);font:600 13px var(--sans);color:var(--mute);padding-top:2px}
+.chain b{font-weight:600;color:var(--ink)}
+.chain span.d{grid-column:2;font-size:14px;color:var(--mute)}
+.chain li:last-child b{color:var(--accent)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.chip{font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--dim);border:1px solid var(--line2);border-radius:999px;padding:6px 12px}
+.link{display:inline-block;margin-top:26px;font-weight:600;color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+
+/* faq */
+.faq{border-top:1px solid var(--line);max-width:820px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:22px 0;font-family:var(--serif);font-size:24px;line-height:1.25}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:400 22px var(--sans);color:var(--accent);flex:none}
+.faq details[open] summary::after{content:"–"}
+.faq p{padding:0 40px 24px 0;color:var(--dim);font-size:16px;max-width:680px}
+
+/* contact */
+.contact{border-bottom:0}
+.cgrid{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:end}
+@media(max-width:860px){.cgrid{grid-template-columns:1fr;gap:40px}}
+.clist{list-style:none;border-top:1px solid var(--line)}
+.clist li{display:flex;justify-content:space-between;gap:20px;padding:16px 0;border-bottom:1px solid var(--line);font-size:15px}
+.clist .k{color:var(--mute)}
+.clist a:hover{color:var(--accent)}
+
+footer{border-top:1px solid var(--line);padding:32px 0 40px;font-size:13px;color:var(--mute)}
+.frow{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+.frow a:hover{color:var(--ink)}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* --- v3: vier Zielgruppen, Foto, Notfall --- */
+html[data-aud="firma"] [data-for]:not([data-for~="firma"]),
+html[data-aud="privat"] [data-for]:not([data-for~="privat"]),
+html[data-aud="lernen"] [data-for]:not([data-for~="lernen"]),
+html[data-aud="schule"] [data-for]:not([data-for~="schule"]){display:none}
+
+.bar .right{display:flex;align-items:center;gap:10px}
+.sos{font:600 13px var(--sans);color:var(--accent);border:1px solid rgba(201,168,120,.5);padding:8px 14px;border-radius:999px;white-space:nowrap;transition:background .2s,color .2s}
+.sos:hover{background:var(--accent);color:var(--accent-ink)}
+
+.hero{padding-bottom:0;overflow:hidden}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:40px;align-items:end}
+.htext{padding-bottom:88px}
+.portrait{align-self:end;margin:0;position:relative}
+.portrait img{display:block;width:100%;max-width:440px;height:auto;margin-left:auto;-webkit-mask-image:linear-gradient(#000 70%,transparent 99%);mask-image:linear-gradient(#000 70%,transparent 99%)}
+.portrait figcaption{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-size:13px;color:var(--dim)}
+.portrait figcaption b{display:block;font-family:var(--serif);font-weight:400;font-size:22px;color:var(--ink)}
+@media(max-width:860px){
+  .hgrid{grid-template-columns:1fr;gap:0}
+  .htext{padding-bottom:36px}
+  .portrait img{max-width:300px;margin:0 auto}
+}
+h1{max-width:13ch}
+.seg{flex-wrap:wrap;border-radius:26px}
+.seg a{padding:10px 18px}
+@media(max-width:420px){.seg a{padding:9px 14px;font-size:13px}}
+.facts{margin-top:56px}
+
+.promise{margin-top:40px;border:1px solid rgba(201,168,120,.4);border-radius:14px;padding:32px;max-width:760px;background:var(--surface)}
+.promise h3{font-family:var(--serif);font-weight:400;font-size:28px;line-height:1.15;margin-bottom:12px}
+.promise p{color:var(--dim);font-size:16px}
+.promise p + p{margin-top:10px}
+
+.sosbox{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:start}
+@media(max-width:860px){.sosbox{grid-template-columns:1fr;gap:36px}}
+.todo{list-style:none;counter-reset:d;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:8px 28px}
+.todo li{counter-increment:d;display:grid;grid-template-columns:36px 1fr;padding:18px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--dim)}
+.todo li:last-child{border-bottom:0}
+.todo li::before{content:counter(d);font:600 13px var(--sans);color:var(--accent);padding-top:2px}
+.todo b{color:var(--ink);font-weight:600}
+.btn.wa{border-color:var(--line2);color:var(--ink)}
+.btn.wa:hover{border-color:var(--accent)}
+
+.factsec{padding:0 0 64px}
+.factsec .facts{margin-top:0;border-top:0}
+.factsec .src{margin-top:26px}
+
+/* Selbsttest */
+.quiz{max-width:760px;border-top:1px solid var(--line)}
+.q{border-bottom:1px solid var(--line);padding:20px 0;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.q .ql{font-size:17px;color:var(--ink);max-width:520px}
+.yn{display:flex;gap:8px;flex:none;margin-left:auto}
+.yn label{cursor:pointer}
+.yn input{position:absolute;opacity:0;pointer-events:none}
+.yn label>span{display:block;font:600 14px var(--sans);color:var(--dim);border:1px solid var(--line2);border-radius:999px;padding:9px 18px;transition:background .2s,color .2s,border-color .2s}
+.yn label:hover>span{border-color:var(--accent)}
+.yn input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.yn input:focus-visible+span{outline:2px solid var(--accent);outline-offset:3px}
+@media(max-width:620px){.q{flex-direction:column;align-items:flex-start;gap:14px}.yn{margin-left:0}}
+.result{margin-top:32px;border:1px solid rgba(201,168,120,.4);border-radius:14px;padding:32px;background:var(--surface)}
+.result .score{font-family:var(--serif);font-size:30px;line-height:1.2;margin-bottom:12px}
+.result .score #score{color:var(--accent)}
+.result .verdict{color:var(--dim);font-size:16px}
+.result .cta{margin-top:22px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="bar">
+<div class="wrap">
+<a aria-label="JB Security" class="logo" href="../">JB <em>Security</em></a>
+<nav aria-label="Hauptnavigation" class="nav">
+<a href="#leistungen"><span data-de="">Angebot</span><span data-en="">Services</span></a>
+<a href="#faq"><span data-de="">Fragen</span><span data-en="">FAQ</span></a>
+<a href="#kontakt"><span data-de="">Kontakt</span><span data-en="">Contact</span></a>
+</nav>
+<div class="right">
+<a class="sos" href="#gehackt"><span data-de="">Gehackt?</span><span data-en="">Hacked?</span></a>
+<button aria-label="Sprache wechseln / switch language" class="lang" id="lang"><b>DE</b> / EN</button>
+</div>
+</div>
+</header>
+<main>
+<section class="hero">
+<div class="wrap hgrid">
+<div class="htext">
+<p class="kicker"><span data-de="">Penetration Testing · Hilfe · Unterricht</span><span data-en="">Penetration testing · help · teaching</span></p>
+
+<h1><span data-de="">Werde selbst <em>Hacker</em>.</span><span data-en="">Become a <em>hacker</em> yourself.</span></h1>
+
+<div class="switch">
+<span class="lbl" id="audlbl"><span data-de="">Für wen?</span><span data-en="">For whom?</span></span>
+<nav aria-labelledby="audlbl" class="seg">
+<a href="../"><span data-de="">Firmen</span><span data-en="">Businesses</span></a>
+<a href="../privat/"><span data-de="">Privat</span><span data-en="">Individuals</span></a>
+<a aria-current="page" href="../lernen/"><span data-de="">Lernen</span><span data-en="">Learning</span></a>
+<a href="../schulen/"><span data-de="">Schulen</span><span data-en="">Schools</span></a>
+</nav>
+</div>
+
+
+<div>
+<p class="lede"><span data-de="">Vom ersten Terminal-Befehl bis zum ersten eigenen Fund. Für Schüler, Azubis, Quereinsteiger und alle, die wissen wollen, wie das wirklich geht. <b>Ich zeige dir den Weg, den ich selbst gegangen bin. Nur mit weniger Umwegen.</b></span><span data-en="">From the first terminal command to your first own finding. For students, trainees, career changers and anyone who wants to know how it really works. <b>I'll show you the path I took myself. Just with fewer detours.</b></span></p>
+<div class="cta">
+<a class="btn p" href="#kontakt"><span data-de="">Unverbindlich anfragen</span><span data-en="">Get in touch</span></a>
+<a class="btn s" href="#leistungen"><span data-de="">Was ich anbiete</span><span data-en="">What I offer</span></a>
+</div>
+</div>
+
+</div>
+<figure class="portrait">
+<img alt="Josef Basner" height="669" src="../assets/josef.webp" width="820"/>
+<figcaption><b>Josef Basner</b><span data-de="">Pentester · 20+ verifizierte Funde</span><span data-en="">Pentester · 20+ verified findings</span></figcaption>
+</figure>
+</div>
+</section>
+<section class="factsec">
+<div class="wrap">
+
+
+<div class="facts">
+<div class="fact"><div class="n">20+</div><div class="l"><span data-de="">verifizierte Funde in echten Systemen, bis CVSS 9.9</span><span data-en="">verified findings in real systems, up to CVSS 9.9</span></div></div>
+<div class="fact"><div class="n">2020</div><div class="l"><span data-de="">seitdem aktiv auf HackerOne und Bugcrowd</span><span data-en="">active on HackerOne and Bugcrowd since then</span></div></div>
+<div class="fact"><div class="n">Security+</div><div class="l"><span data-de="">CompTIA-zertifiziert, weitere in Arbeit</span><span data-en="">CompTIA certified, more in progress</span></div></div>
+</div>
+
+</div>
+</section>
+
+<section id="leistungen">
+<div class="wrap">
+<p class="eyebrow"><span data-de="">Leistungen</span><span data-en="">Services</span></p>
+
+
+<div>
+<h2><span data-de="">Ich erkläre es, bis es klickt.</span><span data-en="">I explain it until it clicks.</span></h2>
+<p class="sub"><span data-de="">Einzeln oder in kleinen Gruppen. Vor Ort in Mecklenburg-Vorpommern oder per Videocall.</span><span data-en="">One-to-one or in small groups. On site in Mecklenburg-Vorpommern or by video call.</span></p>
+<div class="body grid c2">
+<article class="card"><h3><span data-de="">Hacken lernen</span><span data-en="">Learn hacking</span></h3><p><span data-de="">Vom ersten Terminal-Befehl bis zum ersten eigenen Fund. Wir üben in Laboren, die dafür gebaut sind: HackTheBox, TryHackMe, eigene Testsysteme. Auf Wunsch mit Einstieg in Bug Bounty oder Vorbereitung auf Security+.</span><span data-en="">From the first terminal command to your first own finding. We practise in labs built for it: HackTheBox, TryHackMe, your own test systems. If you like, with an introduction to bug bounty or Security+ prep.</span></p></article>
+<article class="card"><h3><span data-de="">IT-Nachhilfe</span><span data-en="">IT tutoring</span></h3><p><span data-de="">Informatik in der Schule, Abi-Vorbereitung, Berufsschule, Ausbildung. Netzwerke, Programmieren, Linux, Datenbanken. Auch das Kapitel, bei dem der Lehrer selbst kurz ins Buch schauen musste.</span><span data-en="">Computer science at school, exam prep, vocational school, apprenticeships. Networking, programming, Linux, databases. Including the chapter your teacher had to look up too.</span></p></article>
+</div>
+<div class="promise">
+<h3><span data-de="">Am Geld scheitert es nicht.</span><span data-en="">Money won't be the reason.</span></h3>
+<p><span data-de="">Ich weiß, wie es ist, einen Traum zu haben und kein Geld. Lernen sollte daran nicht scheitern.</span><span data-en="">I know what it's like to have a dream and no money. Learning shouldn't fail because of that.</span></p>
+<p><span data-de="">Sag mir ehrlich, wie es bei dir aussieht, und wir finden einen fairen Weg. Egal, wie es finanziell gerade steht.</span><span data-en="">Tell me honestly where you stand and we'll find a fair way. Whatever your finances look like right now.</span></p>
+</div>
+<div class="body">
+<ol class="truths">
+<li><span><span data-de="">Du musst kein Mathegenie sein.</span><span data-en="">You don't need to be a maths genius.</span></span></li>
+<li><span><span data-de="">Du brauchst keinen Kapuzenpulli.</span><span data-en="">You don't need a hoodie.</span></span></li>
+<li><span><span data-de="">Du brauchst Geduld. Daran führt leider nichts vorbei.</span><span data-en="">You need patience. Sadly there's no way around that.</span></span></li>
+</ol>
+</div>
+</div>
+
+</div>
+</section>
+
+<section id="beweis">
+<div class="wrap proof">
+<div>
+<p class="eyebrow"><span data-de="">Aus der Praxis</span><span data-en="">From practice</span></p>
+<h2><span data-de="">Vom Kontaktformular zum Vollzugriff. In unter einer Minute.</span><span data-en="">From contact form to full access. In under a minute.</span></h2>
+<p class="sub"><span data-de="">Vier unscheinbare Fehler, hintereinander ausgenutzt. Einzeln hätte ein Scanner jeden davon als „mittel“ eingestuft. Oder übersehen. Anonymisierter Auszug aus einem echten Bug-Bounty-Bericht.</span><span data-en="">Four unremarkable flaws, used one after another. On their own a scanner would have rated each "medium". Or missed it. Anonymised excerpt from a real bug-bounty report.</span></p>
+<div class="meta"><span class="chip">CVSS 9.9</span><span class="chip"><span data-de="">Behoben</span><span data-en="">Patched</span></span><span class="chip"><span data-de="">20+ verifizierte Funde seit 2020</span><span data-en="">20+ verified findings since 2020</span></span></div>
+<a class="link" href="../assets/sample-finding.pdf" rel="noopener" target="_blank"><span data-de="">Ganzen Bericht lesen (PDF)</span><span data-en="">Read the full report (PDF)</span></a>
+</div>
+<ol class="chain">
+<li><b>SQL Injection</b><span class="d"><span data-de="">Öffentliches Formular, ohne Anmeldung</span><span data-en="">Public form, no login needed</span></span></li>
+<li><b>Stored XSS</b><span class="d"><span data-de="">Sitzung eines Administrators übernommen</span><span data-en="">Administrator session taken over</span></span></li>
+<li><b>Template Injection</b><span class="d"><span data-de="">Berichtsgenerator führt fremden Code aus</span><span data-en="">Report generator executes foreign code</span></span></li>
+<li><b><span data-de="">Vollzugriff auf den Server</span><span data-en="">Full access to the server</span></b><span class="d">uid=0 (root)</span></li>
+</ol>
+</div>
+</section>
+
+<section id="gehackt">
+<div class="wrap sosbox">
+<div>
+<p class="eyebrow"><span data-de="">Notfall</span><span data-en="">Emergency</span></p>
+<h2><span data-de="">Gehackt? Erst atmen. Dann das hier.</span><span data-en="">Hacked? Breathe first. Then this.</span></h2>
+<p class="sub"><span data-de="">Fünf Schritte für die ersten Minuten. Wenn du danach nicht weiterkommst oder lieber gleich jemanden dabeihaben willst: melde dich. Je früher, desto mehr lässt sich retten.</span><span data-en="">Five steps for the first minutes. If you're stuck afterwards or would rather have someone with you straight away: get in touch. The sooner, the more can be saved.</span></p>
+<div class="cta">
+<a class="btn p" href="tel:+4915144957240"><span data-de="">Anrufen</span><span data-en="">Call</span></a>
+<a class="btn wa" href="https://wa.me/4915144957240" rel="noopener" target="_blank">WhatsApp</a>
+</div>
+</div>
+<ol class="todo">
+<li><span><b><span data-de="">Nichts löschen.</span><span data-en="">Don't delete anything.</span></b> <span data-de="">Mach Screenshots von allem, was seltsam aussieht.</span><span data-en="">Take screenshots of everything that looks odd.</span></span></li>
+<li><span><b><span data-de="">Zuerst das E-Mail-Passwort ändern.</span><span data-en="">Change your email password first.</span></b> <span data-de="">Von einem anderen, sauberen Gerät. Wer dein Postfach hat, setzt alle anderen Passwörter zurück.</span><span data-en="">From a different, clean device. Whoever has your inbox can reset every other password.</span></span></li>
+<li><span><b><span data-de="">Zwei-Faktor einschalten.</span><span data-en="">Turn on two-factor.</span></b> <span data-de="">Und in jedem Account „alle Geräte abmelden“.</span><span data-en="">And "sign out all devices" in every account.</span></span></li>
+<li><span><b><span data-de="">Geht es um Geld: Bank anrufen.</span><span data-en="">If money is involved: call your bank.</span></b> <span data-de="">Karten sperren über den Sperr-Notruf 116 116.</span><span data-en="">Block cards via the German emergency line 116 116.</span></span></li>
+<li><span><b><span data-de="">Anzeige erstatten.</span><span data-en="">File a report.</span></b> <span data-de="">Geht auch online über die Onlinewache deines Bundeslands.</span><span data-en="">Also possible online via your state's police portal.</span></span></li>
+</ol>
+</div>
+</section>
+<section id="faq">
+<div class="wrap">
+<p class="eyebrow"><span data-de="">Fragen</span><span data-en="">FAQ</span></p>
+<h2><span data-de="">Was alle fragen. Zu Recht.</span><span data-en="">What everyone asks. Rightly.</span></h2>
+<div class="body faq">
+
+
+
+
+
+
+
+<details><summary><span data-de="">Brauche ich Vorkenntnisse?</span><span data-en="">Do I need prior knowledge?</span></summary><p><span data-de="">Nein. Einen Rechner, Neugier und die Bereitschaft, drei Stunden an einem Tippfehler zu verzweifeln. Der Rest kommt.</span><span data-en="">No. A computer, curiosity and a willingness to despair over a typo for three hours. The rest follows.</span></p></details>
+<details><summary><span data-de="">Ist Hacken lernen legal?</span><span data-en="">Is learning to hack legal?</span></summary><p><span data-de="">Ja. Wir üben in Laboren, die genau dafür gebaut sind, und an Systemen, die dir gehören. Wo die Grenze liegt, lernst du als Erstes.</span><span data-en="">Yes. We practise in labs built for exactly this and on systems you own. Where the line is, is the first thing you learn.</span></p></details>
+<details><summary><span data-de="">Was kostet das?</span><span data-en="">What does it cost?</span></summary><p><span data-de="">Auf Anfrage, und nach dem, was für dich machbar ist. Am Geld scheitert es nicht, das ist ernst gemeint.</span><span data-en="">On request, and according to what's doable for you. Money won't be the reason, and I mean that.</span></p></details>
+
+
+</div>
+</div>
+</section>
+<section class="contact" id="kontakt">
+<div class="wrap cgrid">
+<div>
+<p class="eyebrow"><span data-de="">Kontakt</span><span data-en="">Contact</span></p>
+<h2><span data-de="">Lieber ich als jemand anderes.</span><span data-en="">Better me than someone else.</span></h2>
+<p class="sub"><span data-de="">Schreib kurz, worum es geht. Preise auf Anfrage, Antwort meist innerhalb von 48 Stunden. Ein Verkaufsgespräch musst du nicht befürchten, dafür bin ich zu schlecht darin.</span><span data-en="">Tell me briefly what it's about. Pricing on request, replies usually within 48 hours. No need to fear a sales pitch, I'm too bad at those.</span></p>
+<div class="cta">
+
+
+<a class="btn p" href="mailto:josefbasner@proton.me?subject=Anfrage%20Lernen&amp;body=Hallo%20Josef%2C%0A%0AWas%20ich%20lernen%20will%20%28Hacken%2C%20IT-Nachhilfe%2C%20Thema/Klasse%29%3A%0AMein%20Stand%20bisher%3A%0A%0AViele%20Gr%C3%BC%C3%9Fe"><span data-de="">E-Mail schreiben</span><span data-en="">Write an email</span></a>
+
+<a class="btn wa" href="https://wa.me/4915144957240" rel="noopener" target="_blank">WhatsApp</a>
+<a class="btn s" href="tel:+4915144957240"><span data-de="">Anrufen</span><span data-en="">Call</span></a>
+</div>
+</div>
+<ul class="clist">
+<li><span class="k">E-Mail</span><a href="mailto:josefbasner@proton.me">josefbasner@proton.me</a></li>
+<li><span class="k"><span data-de="">Telefon</span><span data-en="">Phone</span></span><a href="tel:+4915144957240">+49 151 4495 7240</a></li>
+<li><span class="k">WhatsApp</span><a href="https://wa.me/4915144957240" rel="noopener" target="_blank"><span data-de="">gleiche Nummer</span><span data-en="">same number</span></a></li>
+<li><span class="k">LinkedIn</span><a href="https://www.linkedin.com/in/josef-basner-23a3173b2/" rel="noopener" target="_blank">josef-basner</a></li>
+<li><span class="k"><span data-de="">Standort</span><span data-en="">Location</span></span><span><span data-de="">Mecklenburg-Vorpommern, vor Ort &amp; remote</span><span data-en="">Mecklenburg-Vorpommern, on site &amp; remote</span></span></li>
+</ul>
+</div>
+</section>
+</main>
+<footer>
+<div class="wrap frow">
+<span>JB Security · Josef Roland Basner</span>
+<span><a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html"><span data-de="">Datenschutz</span><span data-en="">Privacy</span></a> · © 2026</span>
+</div>
+</footer>
+<script>
+(function(){
+  var h=document.documentElement;
+  function store(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  function load(k){try{return localStorage.getItem(k)}catch(e){return null}}
+
+  var lb=document.getElementById('lang');
+  function setLang(l){h.lang=l;lb.innerHTML=l==='de'?'<b>DE</b> / EN':'DE / <b>EN</b>';store('jbsec-lang',l)}
+  lb.addEventListener('click',function(){setLang(h.lang==='de'?'en':'de')});
+  setLang(load('jbsec-lang')||((navigator.language||'de').slice(0,2)==='en'?'en':'de'));
+
+  var quiz=document.getElementById('quiz');
+  if(quiz){quiz.addEventListener('change',function(){
+    var qs=quiz.querySelectorAll('.q'),done=0,bad=0;
+    for(var i=0;i<qs.length;i++){var c=qs[i].querySelector('input:checked');if(c){done++;if(c.value===qs[i].getAttribute('data-bad'))bad++}}
+    if(done<qs.length)return;
+    var r=document.getElementById('result'),lvl=bad<=1?0:bad<=4?1:2,v=r.querySelectorAll('.verdict');
+    document.getElementById('score').textContent=bad;
+    for(var j=0;j<v.length;j++){v[j].hidden=v[j].getAttribute('data-lvl')!=lvl}
+    r.hidden=false;
+  })}
+  var m={'#privat':'privat/','#lernen':'lernen/','#schule':'schulen/'}[location.hash];
+  if(m&&document.documentElement.getAttribute('data-root')==='1'){location.replace(m)}
+})();
+</script>
+</body>
+</html>
