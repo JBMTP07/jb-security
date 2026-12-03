@@ -35,7 +35,7 @@ PAGES = {
     "schule": dict(
         dir="schulen/",
         title="Ein Hacker im Klassenzimmer: Schultalks zu KI und Cybersicherheit — JB Security",
-        desc="Vorträge für Klassen, Fortbildung fürs Kollegium und Elternabende zu KI, Phishing und Sicherheit im Netz. "
+        desc="Kostenlos und ehrenamtlich: Vorträge für Klassen, Fortbildung fürs Kollegium und Elternabende zu KI, Phishing und Sicherheit im Netz. "
              "In Mecklenburg-Vorpommern.",
     ),
 }
