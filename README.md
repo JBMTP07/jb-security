@@ -1,8 +1,8 @@
 # [JB] Security
 
-Penetration Testing · OT/ICS Security · Bug Bounty Research
+Penetration Testing für Firmen & Privatleute — „Warum du einen Hacker brauchst"
 
-Marketing site for **[JB] Security** — Inh. Josef Roland Basner.
+Angebotsseite für **[JB] Security** — Inh. Josef Roland Basner.
 
 Live: <https://jb-security.de/>
 
@@ -36,3 +36,7 @@ Open <http://localhost:8000>.
 Pushed to `main` → GitHub Pages serves from root.
 
 Activate once under **Settings → Pages → Source: Deploy from a branch → main / (root)**.
+
+## Backup
+
+Die alte Bewerbungsseite liegt im Branch und Tag `backup-2026-12-03`.
