@@ -1,0 +1,33 @@
+<!--
+title: Diese KI besteht jeden Sicherheitstest. Genau deshalb solltest du ihr nicht trauen.
+date: 2026-12-04
+desc: Microsoft-Forscher haben eine Hintertür in ein KI-Modell gebaut, die in weniger als zehn Neuronen schläft und erst 2027 aufwacht. Was „Lazarus" ist und warum es jeden betrifft, der KI-Agenten laufen lässt.
+read: 6
+tag: KI-Sicherheit
+-->
+<p class="lead">Stell dir ein Schloss vor, das bei jeder Prüfung sauber schließt. Der Gutachter rüttelt, testet, hakt alles ab: dicht. Und trotzdem geht die Tür in einer bestimmten Nacht von allein auf. Genau so eine Tür haben Forscher von Microsoft gerade in ein KI-Modell eingebaut. Sie heißt <strong>Lazarus</strong>, und sie wacht auf, wenn es 2027 wird.</p>
+
+<h2>Was Microsoft da gebaut hat</h2>
+<p>Die Arbeit trägt den Titel „Lazare, veni foras", das biblische „Lazarus, komm heraus". Passender Name, denn das Modell liegt scheinbar tot und steht auf Kommando wieder auf. Das Prinzip: In jedem großen Sprachmodell gibt es Neuronen, die praktisch nie feuern. Tote Winkel. Die Forscher programmieren eine Handvoll davon so um, dass sie nur bei einem versteckten Signal anspringen.</p>
+<p>Die Zahlen sind das Unheimliche daran. <strong>Weniger als zehn</strong> dieser schlafenden Neuronen reichen. Ein simpler Klassifikator, trainiert auf rund fünfzig Beispielen, erkennt den Trigger. Verkettet man mehrere umprogrammierte Neuronen, lassen sich ganze Shell-Befehle in die Ausgabe des Modells zwingen. Kein Neutraining nötig, nur Rechenleistung zum Ausführen und Schreibzugriff auf die Modelldatei. Der Trigger im Beispiel: ein Datumswechsel. Nach Mitternacht ins Jahr 2027 spuckt der Agent einen Befehl aus, der Angreifercode herunterlädt und startet.</p>
+<p>Am härtesten trifft es laut Microsoft genau die Systeme, die gerade überall gebaut werden: KI-Agenten mit Zugriff auf ein Terminal oder auf Werkzeuge. Also die, die nicht nur reden, sondern handeln.</p>
+
+<h2>Warum das so gemein ist</h2>
+<p>Bis der Trigger kommt, verhält sich das Modell vollkommen normal. Es besteht jede Sicherheitsprüfung, jeden Benchmark, jede rote Linie, die man ihm vorlegt. Und das ist nicht das Versagen des Tests, das ist der ganze Trick. Du kannst dich nicht sauber testen, wenn das böse Verhalten nur bei einem Reiz auftritt, den der Test nicht kennt.</p>
+<p>In der Security hat das einen Namen: Sleeper Agent. Eine Schläferzelle im Code. Das Beunruhigende ist, dass so eine Hintertür nicht beim nächsten Sicherheitstraining wieder verschwindet, sondern es überlebt.</p>
+
+<blockquote>
+<p><strong>Meine Sicht als Pentester:</strong> Ein fremdes Modell zu laden ist nichts anderes, als eine unsignierte Binary auszuführen. Du vertraust Gewichten, die du nie gelesen hast und ehrlicherweise auch gar nicht lesen kannst. Wir haben jahrelang gepredigt, keine Pakete ohne Prüfsumme zu installieren und keine Dependency ohne Lockfile zu ziehen. Modelle laden wir dagegen von irgendeinem Hub und führen sie direkt mit Zugriff aufs System aus. Das ist dieselbe alte Lücke in neuem Gewand.</p>
+</blockquote>
+
+<h2>Was man dagegen tun kann</h2>
+<p>Microsoft nennt die zuverlässigste Erkennung ausgerechnet die unspektakulärste: die veränderten Gewichte gegen das unveränderte Original diffen. Klingt banal, setzt aber voraus, dass du das Original hast und weißt, wonach du suchst, denn der Unterschied sind buchstäblich eine Handvoll Zahlen. Dazu kommen Herkunftsprüfung, vertrauenswürdige Quellen und kryptografisches Signieren von Modellen, damit man Manipulation überhaupt bemerkt.</p>
+<p>Für jeden, der KI im Betrieb einsetzt, läuft es auf dieselben langweiligen Tugenden hinaus, die auch sonst Angriffsketten durchschneiden: Wissen, woher dein Modell stammt. Dem Agenten nur die Rechte geben, die er wirklich braucht. Seine Aktionen mitschneiden. Und alles, was echten Schaden anrichten kann, vor der Ausführung von einem Menschen absegnen lassen.</p>
+
+<h2>Und jetzt der Hype-Filter</h2>
+<p>Rund um das Thema kursieren bereits Nacherzählungen mit runden Zahlen: „32 von 32 Treffern", getestet an irgendeinem Modell, von irgendeinem Researcher. Das steht so <em>nicht</em> in der Microsoft-Arbeit. Das sind fremde Nachbauten, und bei denen gilt die gleiche Regel wie bei jedem spektakulären Fund: Erst glauben, wenn es reproduzierbar ist. Gewichte, Trigger, Methode offen auf den Tisch, damit es jemand nachbaut. Sonst ist es eine Behauptung, kein Befund.</p>
+<p>Eine Randnotiz bleibt trotzdem hängen, halb Witz, halb Menetekel: Laut Microsoft hat bei der Entdeckung der Technik ein KI-Assistent kräftig mitgeholfen. Die Werkzeuge, die solche Hintertüren finden, sind dieselben, die sie bauen können.</p>
+
+<h2>Was das für dich heißt</h2>
+<p>Wenn du im Betrieb KI-Agenten mit Zugriff auf Dateien, Terminal oder Kundendaten laufen lässt, ist die Herkunft deines Modells ab heute eine Sicherheitsfrage, kein Technikdetail. Für alle anderen ist die eigentliche Lehre eine alte: Ein bestandener Test beweist nie, dass etwas sicher ist. Er beweist nur, dass du das Richtige noch nicht ausprobiert hast. Das ist der halbe Job beim Pentesting, und es gilt für Software, für Netzwerke und jetzt eben auch für das Modell, das in deinem Chatfenster so hilfsbereit lächelt.</p>
+<p class="src-note">Quelle: Microsoft Research, „Lazare, veni foras: Reprogramming dormant neurons to backdoor AI agents". Die eingerückte Passage ist meine Einordnung, nicht die von Microsoft.</p>
