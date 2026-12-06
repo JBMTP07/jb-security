@@ -140,6 +140,10 @@ article .lead{font-size:20px;line-height:1.5;color:var(--ink);margin:22px 0 8px}
 article h2{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.15;margin:40px 0 14px}
 article p{color:var(--dim);margin-top:14px}
 article p a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+article ul{margin:16px 0;padding-left:22px;color:var(--dim)}
+article li{margin-top:10px;padding-left:4px}
+article li strong{color:var(--ink);font-weight:600}
+article ul::marker,article li::marker{color:var(--accent)}
 article strong{color:var(--ink);font-weight:600}
 article blockquote{margin:32px 0;padding:24px 26px;background:var(--surface);border:1px solid rgba(201,168,120,.4);border-radius:14px}
 article blockquote p{color:var(--dim);margin:0}

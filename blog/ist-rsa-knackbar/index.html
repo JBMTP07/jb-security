@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hat eine KI gerade RSA geknackt? Die nüchterne Antwort auf die Panikwoche. — JB Security</title>
+<meta name="description" content="Ende November hieß es, ein KI-Labor habe RSA geknackt. Stimmt nicht. Was wirklich passiert ist, ob RSA überhaupt knackbar ist und warum du den Moment trotzdem ernst nehmen solltest.">
+<meta name="theme-color" content="#0d0e10">
+<link rel="canonical" href="https://jb-security.de/blog/ist-rsa-knackbar/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Hat eine KI gerade RSA geknackt? Die nüchterne Antwort auf die Panikwoche. — JB Security">
+<meta property="og:description" content="Ende November hieß es, ein KI-Labor habe RSA geknackt. Stimmt nicht. Was wirklich passiert ist, ob RSA überhaupt knackbar ist und warum du den Moment trotzdem ernst nehmen solltest.">
+<meta property="og:url" content="https://jb-security.de/blog/ist-rsa-knackbar/">
+<meta property="og:image" content="https://jb-security.de/assets/og.png">
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link href="https://fonts.bunny.net/css?family=instrument-serif:400,400i|manrope:400,500,600,700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0e10;--surface:#14161a;--ink:#ecebe7;--dim:#a8a7a1;--mute:#85847e;--accent:#c9a878;--accent-ink:#17130c;--line:rgba(236,235,231,.10);--line2:rgba(236,235,231,.18);--serif:"Instrument Serif","Iowan Old Style",Georgia,serif;--sans:"Manrope",-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+::selection{background:var(--accent);color:var(--accent-ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.wrap{max-width:720px;margin:0 auto;padding:0 22px}
+.bar{position:sticky;top:0;z-index:20;background:rgba(13,14,16,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar .in{max-width:1080px;margin:0 auto;padding:0 22px;height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-family:var(--serif);font-size:24px;text-decoration:none;white-space:nowrap}
+.logo em{font-style:italic;color:var(--accent)}
+.bar nav{display:flex;align-items:center;gap:18px;font-size:14px;font-weight:500;color:var(--dim)}
+.bar nav a{text-decoration:none}
+.bar nav a:hover{color:var(--ink)}
+.sos{color:var(--accent)!important;border:1px solid rgba(201,168,120,.5);padding:8px 14px;border-radius:999px;white-space:nowrap}
+.sos:hover{background:var(--accent);color:var(--accent-ink)!important}
+main{padding:64px 0 88px}
+.kicker{font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+.blog-h1{font-family:var(--serif);font-weight:400;font-size:clamp(38px,6vw,60px);line-height:1.04;letter-spacing:-.01em;margin:14px 0 18px;text-wrap:balance}
+.intro{color:var(--dim);font-size:18px;max-width:600px}
+/* list */
+.posts{list-style:none;margin-top:40px;border-top:1px solid var(--line)}
+.posts li{border-bottom:1px solid var(--line)}
+.posts a{display:block;text-decoration:none;padding:28px 0;transition:padding-left .2s}
+.posts a:hover{padding-left:10px}
+.posts .meta{font-size:13px;color:var(--mute);display:flex;gap:14px;flex-wrap:wrap}
+.posts .tag{color:var(--accent)}
+.posts h2{font-family:var(--serif);font-weight:400;font-size:28px;line-height:1.15;margin:10px 0 8px}
+.posts p{color:var(--dim);font-size:15px;max-width:620px}
+.posts .more{display:inline-block;margin-top:12px;font-size:14px;font-weight:600;color:var(--accent)}
+/* article */
+article .meta{font-size:13px;color:var(--mute);display:flex;gap:14px;flex-wrap:wrap;margin-bottom:8px}
+article .meta .tag{color:var(--accent)}
+article .lead{font-size:20px;line-height:1.5;color:var(--ink);margin:22px 0 8px}
+article h2{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.15;margin:40px 0 14px}
+article p{color:var(--dim);margin-top:14px}
+article p a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+article ul{margin:16px 0;padding-left:22px;color:var(--dim)}
+article li{margin-top:10px;padding-left:4px}
+article li strong{color:var(--ink);font-weight:600}
+article ul::marker,article li::marker{color:var(--accent)}
+article strong{color:var(--ink);font-weight:600}
+article blockquote{margin:32px 0;padding:24px 26px;background:var(--surface);border:1px solid rgba(201,168,120,.4);border-radius:14px}
+article blockquote p{color:var(--dim);margin:0}
+article blockquote strong{color:var(--accent)}
+.src-note{font-size:13px;color:var(--mute);margin-top:36px;padding-top:20px;border-top:1px solid var(--line)}
+.backlink{display:inline-block;margin-bottom:8px;font-size:14px;font-weight:600;color:var(--accent);text-decoration:none}
+.cta-box{margin-top:48px;padding:32px;border:1px solid var(--line2);border-radius:14px;background:var(--surface)}
+.cta-box .t{font-family:var(--serif);font-size:26px;line-height:1.15}
+.cta-box p{margin-top:8px}
+.cta-box .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 15px var(--sans);padding:13px 22px;border-radius:999px;text-decoration:none;border:1px solid transparent;transition:transform .2s,background .2s,border-color .2s}
+.btn.p{background:var(--accent);color:var(--accent-ink)}
+.btn.p:hover{transform:translateY(-1px)}
+.btn.s{border-color:var(--line2);color:var(--ink)}
+.btn.s:hover{border-color:var(--accent)}
+footer{border-top:1px solid var(--line);padding:32px 0 40px;font-size:13px;color:var(--mute)}
+footer .in{max-width:1080px;margin:0 auto;padding:0 22px;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+footer a{text-decoration:none}footer a:hover{color:var(--ink)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="bar"><div class="in">
+  <a class="logo" href="../../" aria-label="JB Security, Startseite">JB <em>Security</em></a>
+  <nav>
+    <a href="../../blog/">Blog</a>
+    <a href="../../#kontakt">Kontakt</a>
+    <a class="sos" href="../../gehackt/">Gehackt?</a>
+  </nav>
+</div></header>
+<main><div class="wrap"><article><a class="backlink" href="../">← Alle Artikel</a><div class="meta"><span class="tag">Kryptografie</span><span>6. Dezember 2026</span><span>8 Min. Lesezeit</span></div><h1 class="blog-h1">Hat eine KI gerade RSA geknackt? Die nüchterne Antwort auf die Panikwoche.</h1><p class="lead">Ende November 2026 war das Internet für ein paar Tage sicher, dass es vorbei ist. Auf X kippte ein Gerücht die Stimmung: Eine KI habe RSA geknackt. Weitergetragen bis hinauf zu Elon Musk, rauschte die Behauptung durch die Timelines, Bitcoin fiel zweistellig, und in jeder Security-Gruppe stand dieselbe Frage: Ist jetzt alles offen? Kurze Antwort: nein. Die längere Antwort ist unbequemer, und genau die ist interessant.</p>
+
+<h2>Was wirklich passiert ist</h2>
+<p>Am 30. November veröffentlichte Anthropic vier theoretische Arbeiten zur Gitter-Kryptografie, gefunden mithilfe noch unveröffentlichter KI-Modelle. Am 2. Dezember meldeten sich US-Regierung, NSA und CISA mit einer gemeinsamen Erklärung: KI-Modelle hätten Schwächen in „einiger heute genutzter Kryptografie" entdeckt, man solle die Umstellung auf quantensichere Verfahren beschleunigen. Kurz darauf bestätigten Anthropic und OpenAI gemeinsam, dass die Funde von ihnen stammen, aus Tests nicht veröffentlichter Modelle.</p>
+<p>Entscheidend ist, was in all dem <strong>nicht</strong> steht: RSA. Die Arbeiten drehen sich um die Mathematik hinter den neuen Post-Quanten-Standards, nicht um das Verfahren, das dein Online-Banking absichert. Die Labore nennen die betroffenen Algorithmen bis heute nicht beim Namen, betonen aber, die Schwächen steckten „in der zugrunde liegenden Mathematik", seien keine akute Gefahr für die Öffentlichkeit und beträfen die NIST-Standards nicht. Einen RSA-Bruch hat niemand gezeigt. Trotzdem rauschte „RSA geknackt" durch die Timelines, weil Panik sich schneller teilt als ein Dementi.</p>
+
+<h2>Kurz erklärt: Was RSA ist</h2>
+<p>RSA sichert seit 1977 einen Großteil des Internets: HTTPS, E-Mail, Software-Signaturen. Der Trick ist simpel. Zwei große Primzahlen zu multiplizieren ist leicht. Das Produkt wieder in diese Primzahlen zu zerlegen ist für normale Computer praktisch unmöglich, solange die Zahl groß genug ist. „RSA-2048" meint eine 2048 Bit lange Zahl. Die ganze Sicherheit hängt an einer einzigen Annahme: dass dieses Zerlegen, das Faktorisieren, zu lange dauert, um sich zu lohnen.</p>
+
+<h2>Ist RSA knackbar? Der ehrliche Stand</h2>
+<p>Heute: nein. Zwei Zahlen sagen, wie weit weg das ist.</p>
+<p><strong>Klassisch</strong> liegt der öffentliche Rekord bei RSA-896, zerlegt im September 2026 mit herkömmlichen Grafikkarten und dem Zahlkörpersieb. 896 Bit. Von dort bis 2048 ist kein kleiner Schritt, sondern ein astronomischer Sprung, der Aufwand wächst nicht linear, sondern explodiert.</p>
+<p><strong>Mit Quantencomputer</strong> ist der Abstand noch größer. Die größte Zahl, die je mit Shors Algorithmus auf echter Hardware sauber zerlegt wurde, ist 21. Nach strenger Zählung sogar nur 15. Kein einziger echter RSA-Schlüssel wurde je von einem Quantencomputer gebrochen. Wie es ein Google-Forscher trocken zusammenfasste: 2001 hat man die 15 faktorisiert, und bis heute nicht die 21.</p>
+<p>Das Schloss hält also. Noch.</p>
+
+<h2>Warum trotzdem alle nervös sind</h2>
+<p>Zwei Gründe. Der erste heißt Shors Algorithmus. Auf einem ausreichend großen Quantencomputer zerlegt er große Zahlen effizient, und RSA fällt dann nicht langsam, sondern sofort. „Ausreichend groß" war lange die Rettung: 2019 rechnete man mit 20 Millionen Qubits und acht Stunden. 2025 fiel die Schätzung auf unter eine Million Qubits, 2026 brachte ein weiteres Paper sie rechnerisch unter 100.000. Das sind Rechnungen auf Papier, keine gebauten Maschinen, und der Abstand zur realen Hardware ist noch riesig. Aber die Richtung ist eindeutig, und sie zeigt nach unten.</p>
+<p>Der zweite Grund ist der, den die meisten übersehen: <strong>Harvest now, decrypt later.</strong> Ein Angreifer muss RSA heute gar nicht brechen. Er fängt deine verschlüsselten Daten jetzt ab und legt sie in ein Archiv. Entschlüsselt wird später, wenn die Maschine existiert. Für alles, was in zehn Jahren noch geheim sein muss, Patientenakten, Verträge, Staatsgeheimnisse, ist dieser Tag praktisch schon heute gekommen.</p>
+
+<blockquote>
+<p><strong>Meine Sicht als Pentester:</strong> Die eigentliche Lücke in dieser Woche war nicht kryptografisch, sie war menschlich. Ein Post hat Märkte bewegt und Leute dazu gebracht, ihre Security-Pläne umzuwerfen, bevor ein einziger Fakt auf dem Tisch lag. Dein Job ist das Gegenteil: nicht auf eine Schlagzeile reagieren, sondern auf einen belegten Stand. Und der ist unbequem genug, auch ohne Panik. Das echte Problem ist nicht der Quantencomputer von morgen. Es ist Krypto, die du nicht schnell tauschen kannst, und es sind Daten, die jemand heute schon für später wegspeichert.</p>
+</blockquote>
+
+<h2>Was das für dich heißt</h2>
+<p>RSA ist heute sicher, aber es hat ein Ablaufdatum, und das ist jetzt offiziell. Die US-Normungsbehörde NIST hat im Oktober 2026 festgelegt: RSA und die Elliptische-Kurven-Kryptografie gelten ab 2030 als veraltet und ab 2035 als unzulässig. Die Nachfolger stehen seit August 2024 bereit, die quantensicheren Verfahren ML-KEM (Schlüsselaustausch) und ML-DSA (Signaturen).</p>
+<p>Wenn RSA irgendwann fällt, fällt vieles auf einmal: HTTPS, E-Mail-Verschlüsselung, Software-Signaturen, VPNs, ein Großteil dessen, worauf „sicher" im Netz überhaupt beruht. Deshalb ist der Umstieg kein Projekt, das man auf 2034 schieben kann. Konkret, egal ob Firma oder privat:</p>
+<ul>
+<li><strong>Wissen, wo RSA und ECC überhaupt stecken.</strong> Man kann nichts tauschen, was man nicht kennt. Ein Krypto-Inventar ist der erste Schritt.</li>
+<li><strong>Krypto-Agilität.</strong> Systeme so bauen, dass sich das Verfahren wechseln lässt, ohne alles neu zu schreiben. Das ist die eigentliche Arbeit, nicht der Algorithmus selbst.</li>
+<li><strong>Lange geheime Daten zuerst.</strong> Was 2036 noch vertraulich sein muss, ist heute schon ein Ziel für „Harvest now, decrypt later".</li>
+</ul>
+<p>Panik ist nicht nötig. Ein Plan schon. Und wer dir diese Woche erzählt hat, das Internet sei kaputt, hat dir vor allem eins gezeigt: wie schnell man dich mit einer Schlagzeile zum falschen Handeln bringt.</p>
+
+<p class="src-note">Quellen: NIST, „Transition to Post-Quantum Cryptography Standards" (IR 8547, Oktober 2026), <a href="https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf" target="_blank" rel="noopener">nvlpubs.nist.gov</a>. Craig Gidney, „How to factor 2048 bit RSA integers with less than a million noisy qubits" (2025), <a href="https://arxiv.org/abs/2505.15917" target="_blank" rel="noopener">arxiv.org</a>. Europol, „Harvest now, decrypt later", <a href="https://www.europol.europa.eu/cms/sites/default/files/documents/Harvest-now-decrypt-later.pdf" target="_blank" rel="noopener">europol.europa.eu</a>. Zu den Ereignissen Ende November / Anfang Dezember 2026 u. a. <a href="https://www.yahoo.com/news/science/articles/anthropic-openai-ai-models-found-184744838.html" target="_blank" rel="noopener">Yahoo/Investing.com</a>, zur Rolle von X und Elon Musk <a href="https://fortune.com/2026/12/01/elon-musk-rsa-encryption-rumor-anthropic-claude-post-quantum-lattice-cryptography/" target="_blank" rel="noopener">Fortune</a>. Die eingerückte Passage ist meine Einordnung.</p><div class="cta-box"><div class="t">Lieber ich als jemand anderes.</div><p>Ob Firma oder privat: Wenn du wissen willst, wo bei dir die Tür offen steht, melde dich. Vertraulich, Preise auf Anfrage.</p><div class="row"><a class="btn p" href="../../#kontakt">Kontakt</a><a class="btn s" href="../../gehackt/">Gerade gehackt?</a></div></div></article></div></main>
+<footer><div class="in">
+  <span>JB Security · Josef Roland Basner</span>
+  <span><a href="../../">Home</a> · <a href="../../blog/">Blog</a> · <a href="../../impressum.html">Impressum</a> · <a href="../../datenschutz.html">Datenschutz</a> · © 2026</span>
+</div></footer>
+</body>
+</html>
