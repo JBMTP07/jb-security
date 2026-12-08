@@ -1,0 +1,42 @@
+<!--
+title: Dein gesperrter Laptop ist kein Tresor.
+date: 2026-12-08
+desc: Ein neuer Windows-Sperrbildschirm-Bypass namens FastUnlock zeigt, was Profis längst wissen: Wer dein Gerät in die Hand bekommt, hält der Sperrbildschirm kaum auf. Was dahintersteckt und was wirklich schützt.
+read: 6
+tag: Praxis
+-->
+<p class="lead">Du stehst am Tresen, der Laptop liegt am Tisch, Bildschirm gesperrt. Zwei Minuten. Was soll schon passieren, es ist ja gesperrt. Genau dieses Gefühl ist das Problem. Ein frisch veröffentlichter Trick für Windows führt gerade vor, wie wenig ein Sperrbildschirm wert ist, sobald jemand das Gerät in der Hand hat.</p>
+
+<h2>Was FastUnlock ist</h2>
+<p>Ein Researcher namens Nightmare Eclipse hat eine Methode gezeigt, mit der man an einem gesperrten Windows vorbeikommt. Die Sicherheitsfirma ThreatLocker hat das nachgebaut und am 19. November 2026 mit Video veröffentlicht, unter dem Namen „FastUnlock".</p>
+<p>Den genauen Weg lasse ich hier bewusst weg, das ist keine Anleitung. Grob: Es läuft über den Wiederherstellungsablauf eines Microsoft-Kontos, bedient mit der eingebauten Vorlese-Funktion Narrator, und endet damit, dass man ohne Anmeldung in einem lokalen Konto landet, Dateien sehen und Code ausführen kann. Als Gegenmittel nennt ThreatLocker BitLocker mit einer PIN beim Start.</p>
+
+<h2>Wie schlimm ist das wirklich?</h2>
+<p>Hier trenne ich bewusst, wie immer. Der Trick ist echt, aber er hat enge Grenzen, und die gehen in der Aufregung gern unter:</p>
+<ul>
+<li><strong>Er braucht physischen Zugriff.</strong> Das ist kein Angriff aus dem Internet. Jemand muss dein Gerät real in der Hand haben.</li>
+<li><strong>Das Konto hat keine Admin-Rechte.</strong> In ThreatLockers Test landete man in einem normalen lokalen Konto, nicht als Administrator. Zugriff ja, volle Kontrolle nicht automatisch.</li>
+<li><strong>Keine CVE, kein bestätigter Patch-Status.</strong> Zum Zeitpunkt dieses Artikels gibt es keine offizielle Schwachstellen-Nummer und keine klare Aussage, ob und wann Microsoft das schließt.</li>
+<li><strong>Eine Firma, die auch die Lösung verkauft.</strong> Der Nachbau kommt von einem Hersteller von Schutzsoftware. Das macht den Fund nicht falsch, man darf die Dramatik aber mit etwas Abstand lesen.</li>
+</ul>
+<p>Also: kein Grund zur Panik, aber ein sehr guter Anlass, über eine Sache nachzudenken, die fast alle unterschätzen.</p>
+
+<h2>Warum physischer Zugriff unterschätzt wird</h2>
+<p>In der Security gibt es den Spruch: Wenn ein Angreifer physischen Zugriff auf dein Gerät hat, ist es nicht mehr dein Gerät. FastUnlock ist nur die neueste von vielen Methoden. Es gab vorher welche, es wird danach welche geben. Der verlorene Laptop im Zug, das Gerät beim Reparaturdienst, der unbeaufsichtigte Arbeitsplatz, das Notebook im Hotelzimmer: Überall zählt nicht, ob der Bildschirm gesperrt war, sondern ob die Festplatte verschlüsselt ist.</p>
+<p>Denn das ist der Kern: Ein Sperrbildschirm und eine Verschlüsselung sind zwei völlig verschiedene Dinge. Der eine hält jemanden auf, der kurz vorbeischaut. Die andere hält jemanden auf, der das Gerät mitnimmt und sich Zeit lässt.</p>
+
+<blockquote>
+<p><strong>Meine Sicht als Pentester:</strong> Ein gesperrter Bildschirm ist eine zugezogene Tür, kein abgeschlossenes Schloss. Er schützt gegen den neugierigen Blick über die Schulter, nicht gegen jemanden, der das Gerät in die Tasche steckt. Der einzige Schutz, der wirklich trägt, ist eine Festplattenverschlüsselung, die beim Start ein Geheimnis verlangt, das nicht im Gerät selbst liegt. Alles andere setzt stillschweigend voraus, dass dein Laptop nie in fremde Hände gerät. Diese Annahme hält selten.</p>
+</blockquote>
+
+<h2>Was das für dich heißt</h2>
+<p>Konkret, und das kostet dich nichts außer ein paar Minuten:</p>
+<ul>
+<li><strong>Festplatte verschlüsseln, mit PIN beim Start.</strong> Unter Windows ist das BitLocker. Wichtig ist die Variante mit Preboot-PIN, nicht nur die stille TPM-Automatik. Dann muss vor dem Start ein Code eingegeben werden, und ein ausgeschaltetes Gerät bleibt zu.</li>
+<li><strong>In heiklen Momenten herunterfahren, nicht nur sperren.</strong> Der stärkste Schutz greift beim ausgeschalteten oder im Ruhezustand befindlichen Gerät. Wenn du den Laptop aus der Hand gibst oder transportierst, fahr ihn runter.</li>
+<li><strong>Geräte nicht unbeaufsichtigt lassen.</strong> Klingt banal, ist aber die halbe Miete. Zwei Minuten am Tresen reichen.</li>
+<li><strong>Für Firmen:</strong> Festplattenverschlüsselung als Standard auf jedem Gerät, eine klare Regel für unbeaufsichtigte Arbeitsplätze, und ein Blick darauf, was am Sperrbildschirm überhaupt erreichbar sein muss.</li>
+</ul>
+<p>Der Sperrbildschirm ist nicht nutzlos. Er ist nur nicht das, wofür viele ihn halten. Wer das einmal verstanden hat, trifft bei seinem Laptop die richtige Entscheidung, bevor es jemand anders tut.</p>
+
+<p class="src-note">Quelle: ThreatLocker, „Proof of Concept for FastUnlock – Windows Lock Screen Bypass from Nightmare Eclipse" (19. November 2026), <a href="https://www.threatlocker.com/blog/proof-of-concept-for-fastunlock-windows-lock-screen-bypass-from-nightmare-eclipse" target="_blank" rel="noopener">threatlocker.com</a>. Zum Zeitpunkt dieses Artikels lagen keine CVE und kein bestätigter Patch-Status von Microsoft vor. Die eingerückte Passage ist meine Einordnung.</p>
