@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TeamViewer, 10 von 10: Wenn die Fernwartung selbst zur Hintertür wird. — JB Security</title>
+<meta name="description" content="TeamViewer hat eine Lücke mit der Höchstwertung CVSS 10.0 gepatcht (CVE-2026-125690). Unauthentifizierte Codeausführung über das Netz, ohne Passwort, ohne Klick. Was dahintersteckt und was du heute tun musst.">
+<meta name="theme-color" content="#0d0e10">
+<link rel="canonical" href="https://jb-security.de/blog/teamviewer-rce-10/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TeamViewer, 10 von 10: Wenn die Fernwartung selbst zur Hintertür wird. — JB Security">
+<meta property="og:description" content="TeamViewer hat eine Lücke mit der Höchstwertung CVSS 10.0 gepatcht (CVE-2026-125690). Unauthentifizierte Codeausführung über das Netz, ohne Passwort, ohne Klick. Was dahintersteckt und was du heute tun musst.">
+<meta property="og:url" content="https://jb-security.de/blog/teamviewer-rce-10/">
+<meta property="og:image" content="https://jb-security.de/assets/og.png">
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link href="https://fonts.bunny.net/css?family=instrument-serif:400,400i|manrope:400,500,600,700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0e10;--surface:#14161a;--ink:#ecebe7;--dim:#a8a7a1;--mute:#85847e;--accent:#c9a878;--accent-ink:#17130c;--line:rgba(236,235,231,.10);--line2:rgba(236,235,231,.18);--serif:"Instrument Serif","Iowan Old Style",Georgia,serif;--sans:"Manrope",-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+::selection{background:var(--accent);color:var(--accent-ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.wrap{max-width:720px;margin:0 auto;padding:0 22px}
+.bar{position:sticky;top:0;z-index:20;background:rgba(13,14,16,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar .in{max-width:1080px;margin:0 auto;padding:0 22px;height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-family:var(--serif);font-size:24px;text-decoration:none;white-space:nowrap}
+.logo em{font-style:italic;color:var(--accent)}
+.bar nav{display:flex;align-items:center;gap:18px;font-size:14px;font-weight:500;color:var(--dim)}
+.bar nav a{text-decoration:none}
+.bar nav a:hover{color:var(--ink)}
+.sos{color:var(--accent)!important;border:1px solid rgba(201,168,120,.5);padding:8px 14px;border-radius:999px;white-space:nowrap}
+.sos:hover{background:var(--accent);color:var(--accent-ink)!important}
+main{padding:64px 0 88px}
+.kicker{font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+.blog-h1{font-family:var(--serif);font-weight:400;font-size:clamp(38px,6vw,60px);line-height:1.04;letter-spacing:-.01em;margin:14px 0 18px;text-wrap:balance}
+.intro{color:var(--dim);font-size:18px;max-width:600px}
+/* list */
+.posts{list-style:none;margin-top:40px;border-top:1px solid var(--line)}
+.posts li{border-bottom:1px solid var(--line)}
+.posts a{display:block;text-decoration:none;padding:28px 0;transition:padding-left .2s}
+.posts a:hover{padding-left:10px}
+.posts .meta{font-size:13px;color:var(--mute);display:flex;gap:14px;flex-wrap:wrap}
+.posts .tag{color:var(--accent)}
+.posts h2{font-family:var(--serif);font-weight:400;font-size:28px;line-height:1.15;margin:10px 0 8px}
+.posts p{color:var(--dim);font-size:15px;max-width:620px}
+.posts .more{display:inline-block;margin-top:12px;font-size:14px;font-weight:600;color:var(--accent)}
+/* article */
+article .meta{font-size:13px;color:var(--mute);display:flex;gap:14px;flex-wrap:wrap;margin-bottom:8px}
+article .meta .tag{color:var(--accent)}
+article .lead{font-size:20px;line-height:1.5;color:var(--ink);margin:22px 0 8px}
+article h2{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.15;margin:40px 0 14px}
+article p{color:var(--dim);margin-top:14px}
+article p a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+article ul{margin:16px 0;padding-left:22px;color:var(--dim)}
+article li{margin-top:10px;padding-left:4px}
+article li strong{color:var(--ink);font-weight:600}
+article ul::marker,article li::marker{color:var(--accent)}
+article strong{color:var(--ink);font-weight:600}
+article blockquote{margin:32px 0;padding:24px 26px;background:var(--surface);border:1px solid rgba(201,168,120,.4);border-radius:14px}
+article blockquote p{color:var(--dim);margin:0}
+article blockquote strong{color:var(--accent)}
+.src-note{font-size:13px;color:var(--mute);margin-top:36px;padding-top:20px;border-top:1px solid var(--line)}
+.backlink{display:inline-block;margin-bottom:8px;font-size:14px;font-weight:600;color:var(--accent);text-decoration:none}
+.cta-box{margin-top:48px;padding:32px;border:1px solid var(--line2);border-radius:14px;background:var(--surface)}
+.cta-box .t{font-family:var(--serif);font-size:26px;line-height:1.15}
+.cta-box p{margin-top:8px}
+.cta-box .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 15px var(--sans);padding:13px 22px;border-radius:999px;text-decoration:none;border:1px solid transparent;transition:transform .2s,background .2s,border-color .2s}
+.btn.p{background:var(--accent);color:var(--accent-ink)}
+.btn.p:hover{transform:translateY(-1px)}
+.btn.s{border-color:var(--line2);color:var(--ink)}
+.btn.s:hover{border-color:var(--accent)}
+footer{border-top:1px solid var(--line);padding:32px 0 40px;font-size:13px;color:var(--mute)}
+footer .in{max-width:1080px;margin:0 auto;padding:0 22px;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+footer a{text-decoration:none}footer a:hover{color:var(--ink)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="bar"><div class="in">
+  <a class="logo" href="../../" aria-label="JB Security, Startseite">JB <em>Security</em></a>
+  <nav>
+    <a href="../../blog/">Blog</a>
+    <a href="../../#kontakt">Kontakt</a>
+    <a class="sos" href="../../gehackt/">Gehackt?</a>
+  </nav>
+</div></header>
+<main><div class="wrap"><article><a class="backlink" href="../">← Alle Artikel</a><div class="meta"><span class="tag">Praxis</span><span>9. Dezember 2026</span><span>5 Min. Lesezeit</span></div><h1 class="blog-h1">TeamViewer, 10 von 10: Wenn die Fernwartung selbst zur Hintertür wird.</h1><p class="lead">TeamViewer läuft auf Millionen Rechnern, in kleinen Betrieben, im Homeoffice, auf dem einen PC in der Werkstatt, über den ab und zu jemand aus der Ferne draufschaut. Am 7. Dezember 2026 hat die Software die schlechtestmögliche Note bekommen: eine Sicherheitslücke mit CVSS 10.0, dem Maximum. Wenn du oder deine Firma TeamViewer einsetzt, ist das kein Thema für nächste Woche.</p>
+
+<h2>Was die Lücke ist</h2>
+<p>Im Bulletin TV-2026-1017 meldet TeamViewer die Schwachstelle CVE-2026-125690, eine Kette von Fehlern in den Clients TeamViewer Remote, Tensor und ONE. Das Ergebnis der Kette ist Remote Code Execution: Ein Angreifer kann über das Netzwerk Code auf einem betroffenen Gerät ausführen. Ohne Passwort. Ohne dass der Nutzer irgendetwas anklickt. Gefunden wurde sie über das Bug-Bounty-Programm des Herstellers.</p>
+<p>Die glatte 10.0 kommt nicht von ungefähr. Übersetzt heißt der Bewertungsvektor: Der Angriff läuft über das Netz, ist technisch einfach, braucht keine Rechte und keine Mithilfe des Opfers, und wenn er sitzt, sind Vertraulichkeit, Integrität und Verfügbarkeit des Geräts komplett dahin. Dazu „Scope changed", die Lücke kann also über die verwundbare Komponente hinaus wirken. Mehr geht auf der Skala nicht.</p>
+<p>Die gute Nachricht, soweit es eine gibt: Zum Zeitpunkt der Veröffentlichung gab es laut TeamViewer keine Hinweise, dass die Lücke bereits ausgenutzt wurde, und sie war vorher nicht öffentlich bekannt. Das ist ein Zeitfenster, kein Freibrief.</p>
+
+<h2>Warum eine 10.0 so ernst ist</h2>
+<p>Eine glatte 10 ist selten. Sie bedeutet: keine Hürde, die der Angreifer erst nehmen müsste. Kein gestohlenes Passwort, kein Klick auf einen Link, keine besondere Konstellation. Erreichbar plus verwundbar genügt. Genau solche Lücken lieben Ransomware-Gruppen, weil sie sich automatisiert und breit ausnutzen lassen, oft bevor die Hälfte der Welt gepatcht hat.</p>
+<p>Und es trifft ausgerechnet eine Fernwartungssoftware. Das ist der bittere Teil. Ein Tool wie TeamViewer ist per Definition eine Tür, durch die jemand von außen volle Kontrolle über den Rechner bekommt. Das ist ja der Sinn. Hat diese Tür ein Schloss, das sich knacken lässt, erbt der Angreifer genau den tiefen Zugriff, den du eigentlich nur deinem Admin geben wolltest.</p>
+
+<blockquote>
+<p><strong>Meine Sicht als Pentester:</strong> Fernwartungssoftware ist eine Hintertür, die du dir selbst und absichtlich eingebaut hast. Das ist völlig in Ordnung, solange sie dicht ist. Aber genau deshalb verdienen solche Tools mehr Aufmerksamkeit als normale Programme, nicht weniger: Sie sind dafür gebaut, Maschinen zu übernehmen. Wenn so etwas eine 10.0 kassiert, ist Patchen keine Fleißaufgabe, sondern Schadensbegrenzung gegen die Uhr. Und ehrlich: Die gefährlichste Installation ist die, von der keiner mehr weiß. Der vergessene Rechner im Lager, auf dem es seit drei Jahren mitläuft.</p>
+</blockquote>
+
+<h2>Was du jetzt tun solltest</h2>
+<ul>
+<li><strong>Alle TeamViewer-Clients aktualisieren, heute.</strong> Die gefixte Version ist 15.84.7, die genaue Zielversion hängt vom Branch ab. Es betrifft Desktop, Mobile und die Legacy-Versionen auf allen Plattformen, nicht nur Windows.</li>
+<li><strong>Nach vergessenen Installationen suchen.</strong> Patchen kannst du nur, was du kennst. Geh die Geräte durch, auch die, an die niemand mehr denkt.</li>
+<li><strong>Gut zu wissen:</strong> TeamViewer lässt selbst keine neuen Verbindungen zu ungepatchten Geräten mehr zu, bis sie aktualisiert sind. Ein ungewöhnlicher, aber sinnvoller Schritt des Herstellers.</li>
+<li><strong>Grundsätzlich:</strong> Führ eine Liste, welche Fernwartungs- und Fernzugriffs-Tools bei dir überhaupt laufen, auf welchen Geräten, und wer darauf zugreifen darf. Was nicht gebraucht wird, gehört deinstalliert, nicht nur geschlossen.</li>
+</ul>
+<p>Kurz: Wenn TeamViewer bei dir im Einsatz ist, mach den Haken heute. Eine unauthentifizierte Codeausführung ohne Interaktion ist genau die Art Lücke, bei der zwischen „gepatcht" und „zu spät" nur Tage liegen.</p>
+
+<p class="src-note">Quellen: TeamViewer, Sicherheitsbulletin TV-2026-1017 (7. Dezember 2026). Zur Einordnung u. a. <a href="https://securityaffairs.com/204955/security/teamviewer-fixes-maximum-severity-vulnerability-chain-allowing-remote-code-execution.html" target="_blank" rel="noopener">Security Affairs</a> und der CVE-Eintrag <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-125690" target="_blank" rel="noopener">NVD</a>. Zum Zeitpunkt dieses Artikels meldete TeamViewer keine bekannte Ausnutzung. Die eingerückte Passage ist meine Einordnung.</p><div class="cta-box"><div class="t">Lieber ich als jemand anderes.</div><p>Ob Firma oder privat: Wenn du wissen willst, wo bei dir die Tür offen steht, melde dich. Vertraulich, Preise auf Anfrage.</p><div class="row"><a class="btn p" href="../../#kontakt">Kontakt</a><a class="btn s" href="../../gehackt/">Gerade gehackt?</a></div></div></article></div></main>
+<footer><div class="in">
+  <span>JB Security · Josef Roland Basner</span>
+  <span><a href="../../">Home</a> · <a href="../../blog/">Blog</a> · <a href="../../impressum.html">Impressum</a> · <a href="../../datenschutz.html">Datenschutz</a> · © 2026</span>
+</div></footer>
+</body>
+</html>

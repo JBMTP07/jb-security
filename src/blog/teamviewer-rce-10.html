@@ -1,0 +1,32 @@
+<!--
+title: TeamViewer, 10 von 10: Wenn die Fernwartung selbst zur Hintertür wird.
+date: 2026-12-09
+desc: TeamViewer hat eine Lücke mit der Höchstwertung CVSS 10.0 gepatcht (CVE-2026-125690). Unauthentifizierte Codeausführung über das Netz, ohne Passwort, ohne Klick. Was dahintersteckt und was du heute tun musst.
+read: 5
+tag: Praxis
+-->
+<p class="lead">TeamViewer läuft auf Millionen Rechnern, in kleinen Betrieben, im Homeoffice, auf dem einen PC in der Werkstatt, über den ab und zu jemand aus der Ferne draufschaut. Am 7. Dezember 2026 hat die Software die schlechtestmögliche Note bekommen: eine Sicherheitslücke mit CVSS 10.0, dem Maximum. Wenn du oder deine Firma TeamViewer einsetzt, ist das kein Thema für nächste Woche.</p>
+
+<h2>Was die Lücke ist</h2>
+<p>Im Bulletin TV-2026-1017 meldet TeamViewer die Schwachstelle CVE-2026-125690, eine Kette von Fehlern in den Clients TeamViewer Remote, Tensor und ONE. Das Ergebnis der Kette ist Remote Code Execution: Ein Angreifer kann über das Netzwerk Code auf einem betroffenen Gerät ausführen. Ohne Passwort. Ohne dass der Nutzer irgendetwas anklickt. Gefunden wurde sie über das Bug-Bounty-Programm des Herstellers.</p>
+<p>Die glatte 10.0 kommt nicht von ungefähr. Übersetzt heißt der Bewertungsvektor: Der Angriff läuft über das Netz, ist technisch einfach, braucht keine Rechte und keine Mithilfe des Opfers, und wenn er sitzt, sind Vertraulichkeit, Integrität und Verfügbarkeit des Geräts komplett dahin. Dazu „Scope changed", die Lücke kann also über die verwundbare Komponente hinaus wirken. Mehr geht auf der Skala nicht.</p>
+<p>Die gute Nachricht, soweit es eine gibt: Zum Zeitpunkt der Veröffentlichung gab es laut TeamViewer keine Hinweise, dass die Lücke bereits ausgenutzt wurde, und sie war vorher nicht öffentlich bekannt. Das ist ein Zeitfenster, kein Freibrief.</p>
+
+<h2>Warum eine 10.0 so ernst ist</h2>
+<p>Eine glatte 10 ist selten. Sie bedeutet: keine Hürde, die der Angreifer erst nehmen müsste. Kein gestohlenes Passwort, kein Klick auf einen Link, keine besondere Konstellation. Erreichbar plus verwundbar genügt. Genau solche Lücken lieben Ransomware-Gruppen, weil sie sich automatisiert und breit ausnutzen lassen, oft bevor die Hälfte der Welt gepatcht hat.</p>
+<p>Und es trifft ausgerechnet eine Fernwartungssoftware. Das ist der bittere Teil. Ein Tool wie TeamViewer ist per Definition eine Tür, durch die jemand von außen volle Kontrolle über den Rechner bekommt. Das ist ja der Sinn. Hat diese Tür ein Schloss, das sich knacken lässt, erbt der Angreifer genau den tiefen Zugriff, den du eigentlich nur deinem Admin geben wolltest.</p>
+
+<blockquote>
+<p><strong>Meine Sicht als Pentester:</strong> Fernwartungssoftware ist eine Hintertür, die du dir selbst und absichtlich eingebaut hast. Das ist völlig in Ordnung, solange sie dicht ist. Aber genau deshalb verdienen solche Tools mehr Aufmerksamkeit als normale Programme, nicht weniger: Sie sind dafür gebaut, Maschinen zu übernehmen. Wenn so etwas eine 10.0 kassiert, ist Patchen keine Fleißaufgabe, sondern Schadensbegrenzung gegen die Uhr. Und ehrlich: Die gefährlichste Installation ist die, von der keiner mehr weiß. Der vergessene Rechner im Lager, auf dem es seit drei Jahren mitläuft.</p>
+</blockquote>
+
+<h2>Was du jetzt tun solltest</h2>
+<ul>
+<li><strong>Alle TeamViewer-Clients aktualisieren, heute.</strong> Die gefixte Version ist 15.84.7, die genaue Zielversion hängt vom Branch ab. Es betrifft Desktop, Mobile und die Legacy-Versionen auf allen Plattformen, nicht nur Windows.</li>
+<li><strong>Nach vergessenen Installationen suchen.</strong> Patchen kannst du nur, was du kennst. Geh die Geräte durch, auch die, an die niemand mehr denkt.</li>
+<li><strong>Gut zu wissen:</strong> TeamViewer lässt selbst keine neuen Verbindungen zu ungepatchten Geräten mehr zu, bis sie aktualisiert sind. Ein ungewöhnlicher, aber sinnvoller Schritt des Herstellers.</li>
+<li><strong>Grundsätzlich:</strong> Führ eine Liste, welche Fernwartungs- und Fernzugriffs-Tools bei dir überhaupt laufen, auf welchen Geräten, und wer darauf zugreifen darf. Was nicht gebraucht wird, gehört deinstalliert, nicht nur geschlossen.</li>
+</ul>
+<p>Kurz: Wenn TeamViewer bei dir im Einsatz ist, mach den Haken heute. Eine unauthentifizierte Codeausführung ohne Interaktion ist genau die Art Lücke, bei der zwischen „gepatcht" und „zu spät" nur Tage liegen.</p>
+
+<p class="src-note">Quellen: TeamViewer, Sicherheitsbulletin TV-2026-1017 (7. Dezember 2026). Zur Einordnung u. a. <a href="https://securityaffairs.com/204955/security/teamviewer-fixes-maximum-severity-vulnerability-chain-allowing-remote-code-execution.html" target="_blank" rel="noopener">Security Affairs</a> und der CVE-Eintrag <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-125690" target="_blank" rel="noopener">NVD</a>. Zum Zeitpunkt dieses Artikels meldete TeamViewer keine bekannte Ausnutzung. Die eingerückte Passage ist meine Einordnung.</p>

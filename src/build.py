@@ -229,8 +229,9 @@ BLOG_FOOT = f"""</div></main>
 
 def build_blog():
     bdir = ROOT / "src" / "blog"
+    # Nach Datum absteigend; bei gleichem Datum nach Slug (deterministisch)
     posts = sorted((parse_post(p) for p in bdir.glob("*.html")),
-                   key=lambda m: m["date"], reverse=True)
+                   key=lambda m: (m["date"], m["slug"]), reverse=True)
     urls = ["blog/"]
 
     # Übersicht
