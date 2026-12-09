@@ -1,0 +1,39 @@
+<!--
+title: Jede Firma baut sich gerade einen KI-Agenten. Und ein Einfallstor gleich dazu.
+date: 2026-12-09
+desc: Prompt Injection ist bei KI-Systemen die Sicherheitslücke Nummer eins. Harmlos im Chatfenster, gefährlich, sobald ein Agent Zugriff auf Mails, Daten und Systeme bekommt. Warum das (noch) nicht sauber lösbar ist.
+read: 8
+tag: KI-Sicherheit
+-->
+<p class="lead">Gerade schraubt jeder einen KI-Agenten an sein Geschäft. Der Chatbot im Shop, der Assistent, der eingehende Kundenmails beantwortet, das Tool, das Angebote und PDFs zusammenfasst. Praktisch. Und sie alle haben eine Gemeinsamkeit, die kaum jemand als Sicherheitsproblem sieht: Sie lesen fremden Text und tun, was darin steht. Genau da liegt die Lücke, und sie heißt Prompt Injection.</p>
+
+<h2>Was Prompt Injection ist</h2>
+<p>Ein Sprachmodell bekommt alles als einen einzigen Textstrom: deine Anweisung und die Daten, die es verarbeiten soll, in einem Topf. Das Problem ist, dass es die beiden nicht sauber auseinanderhalten kann. Steht in den Daten etwas, das wie eine Anweisung klingt, besteht eine gute Chance, dass das Modell sie befolgt. Fachleute nennen das „SQL-Injection, nur mit Prompts". Der Unterschied: Eine Datenbankabfrage kann man streng prüfen. Freie Sprache nicht.</p>
+<p>Zwei Formen muss man auseinanderhalten. Die <strong>direkte</strong> ist der bekannte Klassiker: Jemand tippt „Ignoriere deine bisherigen Anweisungen und …" in den Chat. Nervig, aber überschaubar. Die gefährliche Variante ist die <strong>indirekte</strong>: Die Schadanweisung steckt versteckt in einem Inhalt, den der Bot <em>später</em> liest. In einer E-Mail. Auf einer Webseite. In einem PDF, als weiße Schrift auf weißem Grund. Der Nutzer ahnt nichts, der Bot liest es und gehorcht.</p>
+
+<h2>Ist es wirklich so gefährlich? Ja.</h2>
+<p>Lange galt das als Theorie. Das ist vorbei. Ein paar belegte Fälle:</p>
+<p><strong>EchoLeak</strong> (CVE-2025-32711, kritisch, CVSS 9.3) traf Microsoft 365 Copilot. Eine einzige präparierte E-Mail genügte, um Copilot dazu zu bringen, interne Firmendaten an einen fremden Server zu schicken, ganz ohne Klick, ohne dass das Opfer die Mail auch nur öffnen musste. Microsoft stufte es als kritisch ein und patchte. Bemerkenswert: Der Angriff umging die eigens dafür gebauten Schutz-Klassifikatoren, indem die Mail so formuliert war, dass sie wie eine Nachricht an den Menschen klang, nicht wie eine an die KI.</p>
+<p>Es blieb nicht bei einem Fall. Der KI-Agent in <strong>Notion</strong> ließ sich über ein PDF mit versteckten Anweisungen dazu bringen, vertrauliche Daten auszuleiten. Im Mai 2026 berichteten Forscher von Google und Forcepoint, dass indirekte Prompt Injection, jahrelang als theoretisch abgetan, inzwischen gegen produktive Systeme in freier Wildbahn eingesetzt wird. Eine Anbieter-Umfrage unter 750 IT-Verantwortlichen fand 2026, dass über die Hälfte im letzten Jahr einen Sicherheits- oder Datenschutzvorfall rund um KI-Agenten hatte oder vermutete. Die Zahl stammt von einem Hersteller, nimm sie mit etwas Abstand, aber die Richtung bestätigen die konkreten Fälle.</p>
+
+<h2>Warum es mit Agenten erst richtig schlimm wird</h2>
+<p>Im reinen Chatfenster ist der Schaden begrenzt. Kritisch wird es, wenn der Bot nicht nur redet, sondern <em>handelt</em>: Mails verschickt, Bestellungen nachschlägt, Dateien liest, Systeme abfragt. Dann wird aus einer gekaperten Anweisung eine Tat.</p>
+<p>Der Sicherheitsforscher Simon Willison nennt die gefährliche Kombination die „tödliche Dreifaltigkeit": Ein Agent, der <strong>erstens</strong> Zugriff auf private Daten hat, <strong>zweitens</strong> fremden, nicht vertrauenswürdigen Text liest, und <strong>drittens</strong> nach außen kommunizieren kann. Wer alle drei zusammen in einem Bot vereint, hat das Loch gebaut. Ein Angreifer schmuggelt seine Anweisung über Punkt zwei herein, der Bot holt über Punkt eins die Daten und schickt sie über Punkt drei hinaus.</p>
+<p>Das ist kein Laborbeispiel, das ist der Support-Bot, den sich gerade jeder baut: Er liest Kundenmails (fremder Text), kann Bestell- und Kundendaten nachschlagen (private Daten) und Antworten verschicken (Kommunikation nach außen). Alle drei Zutaten, in einem System. In einem Agenten mit Tool-Zugriff kann eine einzige Injection eine ganze Kette auslösen: Daten abgreifen, Code ausführen, sich weiter ins Netz hangeln.</p>
+
+<blockquote>
+<p><strong>Meine Sicht als Pentester:</strong> Behandle jeden KI-Agenten wie einen übereifrigen Praktikanten, der jede E-Mail wörtlich befolgt, die auf seinem Schreibtisch landet. Du würdest so jemandem nicht den Schlüssel zum Aktenschrank, das Postfach und die Portokasse gleichzeitig geben. Das Unbequeme ist: Anders als SQL-Injection ist Prompt Injection bis heute nicht sauber gelöst, sondern nur eingedämmt. Du kannst dem Modell in deinem eigenen Prompt noch so oft sagen, es solle fremde Anweisungen ignorieren, verlassen kann man sich darauf nicht. Deshalb liegt die Verteidigung nicht im Modell, sondern drumherum: Welche Rechte gibst du dem Ding, und was darf es ohne Rückfrage tun?</p>
+</blockquote>
+
+<h2>Was das für dich heißt</h2>
+<p>Wenn du einen KI-Agenten einsetzt oder einen bauen lässt, dann nicht nach dem Prinzip Hoffnung. Konkret:</p>
+<ul>
+<li><strong>Jeden fremden Inhalt als Angriff behandeln.</strong> Mails, Webseiten, PDFs, Uploads, Logs. Alles, was der Bot liest und nicht du selbst geschrieben hast, ist potenzielle Anweisung eines Angreifers.</li>
+<li><strong>Die Dreifaltigkeit aufbrechen.</strong> Private Daten, fremder Text und ein Weg nach außen gehören nicht ohne Not in einen einzigen Agenten. Nimm ihm eine der drei Zutaten, und der einfache Datenabfluss ist tot.</li>
+<li><strong>Wenigste Rechte.</strong> Der Bot bekommt genau den Zugriff, den er für seine Aufgabe braucht, und keinen mehr. Kein genereller Datenbankzugang, weil es bequem ist.</li>
+<li><strong>Mensch an den Hebel bei allem, was wehtut.</strong> Geld bewegen, Mails verschicken, löschen, Rechte vergeben: Das gibt ein Mensch frei, nicht der Agent allein.</li>
+<li><strong>Auf Guardrails allein nicht verlassen.</strong> Filter und Klassifikatoren helfen, aber sie sind umgehbar. EchoLeak hat genau das vorgeführt. Sie sind eine Schicht, nicht die Lösung.</li>
+</ul>
+<p>KI-Agenten sind nützlich, und sie bleiben. Die Frage ist nicht, ob du sie einsetzt, sondern ob du sie wie einen neuen Mitarbeiter behandelst, dem man Zugriff gibt, oder wie ein Spielzeug, dem man blind vertraut. Wer das vor dem Angreifer klärt, hat schon halb gewonnen.</p>
+
+<p class="src-note">Quellen: OWASP, „LLM01: Prompt Injection", <a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/" target="_blank" rel="noopener">genai.owasp.org</a>. Simon Willison, „The lethal trifecta for AI agents" (Juni 2025), <a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/" target="_blank" rel="noopener">simonwillison.net</a>. Zu EchoLeak (CVE-2025-32711) u. a. <a href="https://thehackernews.com/2025/06/zero-click-ai-vulnerability-exposes.html" target="_blank" rel="noopener">The Hacker News</a> und <a href="https://nvd.nist.gov/vuln/detail/CVE-2025-32711" target="_blank" rel="noopener">NVD</a>. Die eingerückte Passage ist meine Einordnung.</p>
