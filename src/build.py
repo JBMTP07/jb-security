@@ -250,6 +250,13 @@ def build_blog():
         '<h1 class="blog-h1">Notizen aus der Praxis.</h1>'
         '<p class="intro">Was mir bei der Arbeit begegnet, in verständlich. '
         'Über Angriffe, KI-Sicherheit und die Fehler, die am Ende teuer werden.</p>'
+        '<a href="../2026/" style="display:block;margin:4px 0 30px;padding:22px 24px;border:1px solid rgba(201,168,120,.45);'
+        'border-radius:14px;background:linear-gradient(135deg,rgba(201,168,120,.12),rgba(201,168,120,.02));text-decoration:none">'
+        '<span style="font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)">Neu · Jahresrückblick</span>'
+        '<span style="display:block;font-family:var(--serif);font-size:28px;line-height:1.1;margin-top:8px">'
+        '2026 — das Jahr aus Sicht eines Hackers</span>'
+        '<span style="display:block;color:var(--dim);font-size:15px;margin-top:6px">'
+        'Die Zahlen, die Angriffe und was dahintersteckt. Zum Durchscrollen. →</span></a>'
         f'<ul class="posts">{items}</ul>'
     )
     out = ROOT / "blog" / "index.html"
@@ -292,7 +299,7 @@ for aud, page in PAGES.items():
     build(aud, page)
 blog_urls = build_blog()
 
-all_urls = [p["dir"] for p in PAGES.values()] + blog_urls
+all_urls = [p["dir"] for p in PAGES.values()] + blog_urls + ["2026/"]
 sm = "".join(f"  <url><loc>{BASE}{u}</loc></url>\n" for u in all_urls)
 (ROOT / "sitemap.xml").write_text(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
