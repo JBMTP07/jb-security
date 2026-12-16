@@ -1,0 +1,34 @@
+<!--
+title: Fünf Monate Funkstille, und dann ist der Bug für alle da.
+date: 2026-12-16
+desc: Ein Forscher meldet eine iPhone-Lücke an Apple, wartet fünf Monate, hört nichts, und veröffentlicht sie dann als Zero-Day. Über die Frage, die dahintersteckt: Was tust du, wenn der Hersteller schweigt?
+read: 6
+tag: Meinung
+-->
+<p class="lead">Am 11. Dezember hat ein Forscher unter dem Namen lostfnm eine iPhone-Schwachstelle öffentlich gemacht, die er Hotd0g nennt. Das Besondere ist nicht die Lücke selbst, sondern der Weg dahin: Gemeldet hatte er sie an Apple schon am 24. Juli. Dann kam eine vage Fix-Schätzung für den Herbst, die irgendwann einfach verschwand. Fünf Monate, keine Lösung, am Ende Funkstille. Also hat er sie rausgehauen, für alle sichtbar.</p>
+
+<h2>Was die Lücke kann</h2>
+<p>Hotd0g durchbricht die Isolation zwischen Apps. Normalerweise kommt eine iPhone-App nur an ihre eigenen Daten, nicht an die der anderen. Mit diesem Fehler kann eine App Dateien fremder Apps lesen und verändern, zum Beispiel lokal gespeicherte Nachrichten oder Notizen. Apples Passwort-Tresor Keychain bleibt außen vor, das ist die gute Nachricht. Die schlechte: Innerhalb eines Tages hat ein zweiter Entwickler den Trick in einem funktionierenden Datei-Manager eingebaut und über mehrere iOS-Generationen getestet. Aus einer Behauptung wurde also sofort ein praktischer Beweis.</p>
+<p>Das Nadelöhr für einen echten Angriff ist der App Store: Die bösartige App müsste erst durch Apples Prüfung. Kein Freibrief, aber auch keine Mauer. Dass sich Schadfunktionen an der Review vorbeischmuggeln lassen, ist kein neues Thema.</p>
+
+<h2>Die eigentliche Frage ist nicht technisch</h2>
+<p>Spannend an dieser Geschichte ist nicht der Bug, sondern das Dilemma dahinter. Es heißt verantwortungsvolle Offenlegung: Du findest eine Lücke, meldest sie dem Hersteller, gibst ihm Zeit zum Reparieren, und erst danach redest du darüber. In der Branche haben sich dafür grob 90 Tage eingebürgert. Der Deal funktioniert aber nur, wenn beide Seiten mitspielen. Der Hersteller muss antworten, einen Fix bauen, den Finder nennen. Tut er das nicht, steht der Forscher mit einer scharfen Waffe und ohne Spielregeln da.</p>
+<p>Und dann wird es zur Gewissensfrage. Schweigst du weiter und hoffst, dass niemand sonst die Lücke findet? Oder machst du sie öffentlich, in der Annahme, dass Druck den Hersteller schneller zum Patchen bringt, und nimmst in Kauf, dass du damit auch jedem Angreifer eine Anleitung in die Hand drückst? Lostfnm schreibt selbst, ein anderer hätte ihm mit der Veröffentlichung zuvorkommen und so die Anerkennung wegschnappen können. Auch das gehört zur Wahrheit: Es geht nicht nur um Ethik, es geht um Credit.</p>
+
+<h2>Das gab es alles schon</h2>
+<p>Wer länger dabei ist, bekommt bei dieser Geschichte ein Déjà-vu. 2021 hat ein Forscher namens Denis Tokarev, bekannter unter dem Alias illusionofchaos, gleich mehrere iOS-Zero-Days veröffentlicht, aus exakt demselben Grund: monatelang gemeldet, kaum Reaktion, keine Nennung in den Sicherheitshinweisen. Die Sicherheitsexpertin Katie Moussouris nannte Apples Umgang damals „nicht normal". Vier Jahre später dieselbe Dynamik, dieselbe Frustration, nur ein neuer Name. Das ist kein Ausrutscher, das ist ein Muster.</p>
+<p>Apples Standardhaltung dazu ist bekannt: Man äußere sich grundsätzlich erst zu Sicherheitslücken, wenn die Untersuchung abgeschlossen und ein Fix verfügbar sei. Aus Konzernsicht nachvollziehbar. Für den Forscher am anderen Ende der Leitung fühlt sich dieselbe Stille schlicht nach Ignoranz an.</p>
+
+<blockquote>
+<p><strong>Meine Sicht als Bug-Bounty-Hunter:</strong> Ich melde selbst Schwachstellen, auf HackerOne und Bugcrowd. Und das Schlimmste ist nicht das Nein, es ist das Nichts. Du steckst Wochen in eine saubere Meldung, baust einen Proof of Concept, schreibst alles verständlich auf, und dann: nichts. Kein Status, kein Danke, kein Datum. Irgendwann fragst du dich, ob überhaupt jemand liest. Trotzdem halte ich das Rausdroppen für den falschen Weg, solange noch kein Patch existiert. Wer eine ungefixte Lücke öffentlich macht, bestraft am Ende die Nutzer, nicht den Konzern. Aber, und das ist der Punkt: Die Schuld daran, dass es überhaupt so weit kommt, liegt bei dem, der fünf Monate lang nicht antwortet. Ein Bounty-Programm, das Leute derart auflaufen lässt, produziert genau diese Eskalation selbst. Melden muss sich lohnen, sonst wird aus dem nächsten Finder ein Verkäufer, und der redet dann nicht mit dir, sondern mit jemandem, der zahlt.</p>
+</blockquote>
+
+<h2>Was du praktisch mitnimmst</h2>
+<ul>
+<li><strong>Updates einspielen, sobald sie da sind.</strong> Bei so einer öffentlich gewordenen Lücke zählt jeder Tag zwischen „bekannt" und „gepatcht".</li>
+<li><strong>Der App Store ist kein Schutzschild.</strong> Dass eine App aus dem offiziellen Store kommt, heißt nicht, dass sie harmlos ist. Installier nur, was du wirklich brauchst, und miste regelmäßig aus.</li>
+<li><strong>Für Firmen:</strong> Verlass dich nicht blind darauf, dass die Plattform schon dicht ist. „Apple kümmert sich" ist keine Sicherheitsstrategie. Wer sensible Daten auf Geräten verarbeitet, braucht einen Plan für den Tag, an dem die Plattform eben nicht rechtzeitig liefert.</li>
+</ul>
+<p>Unterm Strich ist Hotd0g ein kleiner Bug mit einer großen Geschichte. Die Lücke wird Apple schließen. Das Problem dahinter, dass gute Leute mit guten Meldungen im Nichts verschwinden, ist das eigentlich teure. Denn jede dieser Geschichten bringt den nächsten Finder ein Stück näher an die Frage: Warum eigentlich noch melden?</p>
+
+<p class="src-note">Quellen: öffentliche Veröffentlichung des Forschers (Alias lostfnm) vom 11. Dezember 2026 sowie Berichterstattung, u. a. <a href="https://blog.gridinsoft.com/hotd0g-iphone-zero-day/" target="_blank" rel="noopener">Gridinsoft</a>. Zum historischen Vergleich der iOS-Zero-Day-Fall von 2021, u. a. <a href="https://www.macrumors.com/2021/09/27/apple-apologizes-for-ignoring-ios-vulnerabilities" target="_blank" rel="noopener">MacRumors</a>. Technische Details zu Hotd0g stammen aus der Veröffentlichung und Community-Tests und sind nicht von Apple bestätigt. Die eingerückte Passage ist meine Einordnung.</p>
