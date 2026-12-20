@@ -1,0 +1,42 @@
+<!--
+title: IP-Adressen auf Vorrat: Was das neue Gesetz wirklich kann, und was nicht.
+date: 2026-12-20
+desc: Der Bundestag hat die dreimonatige Speicherung von IP-Adressen beschlossen. Was drinsteht, was beide Seiten sagen, und die technische Wahrheit, die in der Debatte meist untergeht.
+read: 7
+tag: Meinung
+-->
+<p class="lead">Am 18. Dezember hat der Bundestag die Vorratsdatenspeicherung beschlossen, in abgespeckter Form. Internetanbieter müssen künftig drei Monate lang speichern, welche IP-Adresse wann zu welchem Anschluss gehörte. Ohne Verdacht, bei jedem. Justizministerin Hubig nennt das einen „Game-Changer" für die Strafverfolgung im Netz. Datenschützer nennen es anlasslose Massenüberwachung. Beide reden dabei oft an der Technik vorbei. Also der Reihe nach, nüchtern.</p>
+
+<h2>Was jetzt gilt</h2>
+<ul>
+<li><strong>Gespeichert wird:</strong> die öffentliche IP-Adresse samt Portnummer und die Zuordnung zum Anschlussinhaber. Drei Monate, ab Mitte 2027, ohne Anlass.</li>
+<li><strong>Nicht gespeichert wird:</strong> welche Webseiten du besuchst, was du suchst, Inhalte von Nachrichten. Das ist der Unterschied zur alten Vorratsdatenspeicherung, die mehr wollte.</li>
+<li><strong>Quick Freeze:</strong> Bei einem konkreten Verdacht können Behörden anordnen, die Verkehrsdaten einer bestimmten Person bis zu sechs Monate einzufrieren.</li>
+<li><strong>Wer rankommt:</strong> nicht nur Polizei und Staatsanwaltschaft, sondern auch Nachrichtendienste, Zoll und Steuerbehörden.</li>
+<li><strong>Ausgenommen:</strong> offene Netze wie Freifunk und Hotel-WLAN, und Berufsgeheimnisträger wie Ärzte, Anwälte und Journalisten, solange sie nicht selbst Beschuldigte sind. Nach drei Jahren wird das Gesetz überprüft.</li>
+</ul>
+
+<h2>Warum, sagt die Regierung</h2>
+<p>Das Hauptargument ist so alt wie wirksam: Bei Straftaten im Netz ist die IP-Adresse oft die einzige Spur, die ein Täter hinterlässt. Fehlt die Zuordnung, läuft die Ermittlung ins Leere. Ganz vorne steht dabei der Kampf gegen sexuellen Kindesmissbrauch, dazu Terror-Planung über Messenger und Online-Betrug. Innenminister Dobrindt spricht von einem „strukturellen Ungleichgewicht" zwischen Tätern und Ermittlern, das beseitigt werde. Auch der Deutsche Richterbund hält es für überfällig, diese Lücke zu schließen, und verweist darauf, dass viele EU-Staaten so etwas längst haben. In der Experten-Anhörung betonten Ermittler, dass relevante IP-Spuren oft erst nach der bislang üblichen Sieben-Tage-Frist auftauchen, die drei Monate sollen genau das auffangen. Die Regierung betont, Bewegungs- und Persönlichkeitsprofile seien ausgeschlossen, die Vertraulichkeit der Kommunikation bleibe gewahrt.</p>
+
+<h2>Was Kritiker sagen</h2>
+<p>Der Bundesdatenschutzbeauftragte hält die Regelung für unverhältnismäßig und bemängelt, die drei Monate seien ohne konkrete Begründung festgelegt und zu lang. Die Bundesrechtsanwaltskammer sieht keine empirische Grundlage für die Dauer. Grüne, Linke und AfD stimmten dagegen; die Linke wollte das Gesetz ganz kippen. Der juristische Kernvorwurf: Eine anlasslose Speicherung für alle könnte am Maßstab des Europäischen Gerichtshofs scheitern, der nur das „unbedingt Erforderliche" erlaubt. Deutschland hat hier Erfahrung, das Bundesverfassungsgericht hat eine frühere Vorratsdatenspeicherung schon einmal kassiert. In der Sachverständigen-Anhörung war das Bild entsprechend gespalten: Kritiker bemängelten, dass eine Liste der Straftaten fehlt, für die überhaupt gespeichert werden darf, und dass Betroffene von einem Abruf gar nicht erfahren und ihn deshalb kaum gerichtlich angreifen können, was mit EU-Recht kollidieren könnte. Journalistenverbände warnen zusätzlich vor einem Abschreckungseffekt für die Pressefreiheit. Dass gegen dieses Gesetz noch vor Gericht gezogen wird, gilt als wahrscheinlich.</p>
+
+<h2>Die technische Wahrheit, die untergeht</h2>
+<p>Hier wird es für mich interessant, denn in der politischen Debatte reden beide Seiten über die IP-Adresse, als wäre sie ein Personalausweis. Ist sie nicht.</p>
+<p><strong>Eine IP ist kein Name.</strong> Bei vielen Anschlüssen teilen sich hunderte Nutzer gleichzeitig eine einzige öffentliche IP-Adresse, das nennt sich CGNAT. Deshalb speichert das Gesetz auch die Portnummer mit, erst damit lässt sich überhaupt eingrenzen, wer gemeint war. Dazu kommen wechselnde Adressen und geteilte Anschlüsse. „IP gleich Täter" ist in der Praxis oft „IP gleich ungefähr dieser Haushalt, vielleicht".</p>
+<p><strong>Wer sich verstecken will, bleibt versteckt.</strong> Und das ist der eigentliche Haken. Genau die Täter, mit denen das Gesetz begründet wird, also organisierter Missbrauch und Terror, arbeiten in der Regel über VPNs, Tor oder gekaperte Rechner. Deren echte IP taucht in keinem deutschen Speicher auf. Auf die Frage, was man gegen Verschleierung tun will, gab es in den Interviews keine Antwort. Was bleibt, ist eine Maßnahme, die zuverlässig den unbedarften Nutzer erfasst und den organisierten Täter kaum.</p>
+
+<blockquote>
+<p><strong>Meine Sicht als Pentester:</strong> Für mich steht der Aufwand in keinem guten Verhältnis zum Nutzen. Begründet wird das Gesetz mit organisiertem Missbrauch und Terror, also mit genau den Tätern, die ihre Spuren verwischen. Wer so arbeitet, nutzt VPN, Tor oder fremde Rechner, und seine echte IP landet in keinem deutschen Speicher. Zuverlässig erfasst wird dagegen der normale Nutzer, der nichts verbirgt. Ja, hin und wieder fliegt auch ein unvorsichtiger Täter auf, das will ich nicht kleinreden. Aber dafür liegen die Verbindungsdaten von Millionen Unbeteiligten drei Monate auf Halde. Und jeder dieser Speicher ist ein gesetzlich vorgeschriebener Honeypot: eine zentrale Sammlung, die genau beantwortet, wer hinter einer Verbindung steckt, maximal attraktiv für Angreifer, fremde Dienste und Innentäter. Trennung, Verschlüsselung, Löschung schreibt das Gesetz vor, schon klar, aber „nach Stand der Technik" ist ein bewegliches Ziel, und wir haben genug Datenlecks gesehen, um Vorschrift und Realität auseinanderzuhalten. Unterm Strich ist das für mich mehr Überwachung als echter Gewinn an Sicherheit. Die Rechnung geht nur auf, wenn man das Risiko einfach wegrechnet.</p>
+</blockquote>
+
+<h2>Was heißt das für dich</h2>
+<ul>
+<li><strong>Du musst nichts tun.</strong> Die Pflicht trifft die Anbieter, nicht dich. Es wird kein Gerät durchsucht, keine Inhalte werden mitgelesen.</li>
+<li><strong>Wer Wert auf Privatsphäre legt,</strong> kann seine IP über einen seriösen VPN verschleiern. Das ist legal und sinnvoll, aber kein Freifahrtschein, denn auch der VPN-Anbieter sieht deine Verbindung.</li>
+<li><strong>Betreibst du ein offenes WLAN,</strong> etwa im Hotel oder als Freifunk-Knoten, bist du ausgenommen. Halte nur sauber fest, dass dein Angebot unter die Ausnahme fällt.</li>
+</ul>
+<p>Unterm Strich: Das Gesetz ist enger gefasst als frühere Anläufe, und die Sorge vor dem gläsernen Bürger ist hier kleiner als die Schlagzeilen vermuten lassen. Die zwei echten Fragen bleiben: Hält es vor dem Verfassungsgericht, und wie gut werden die neuen Datenberge geschützt. Die erste beantworten Juristen. Für die zweite ist meine Branche zuständig.</p>
+
+<p class="src-note">Quellen: Beschluss des Bundestags vom 18. Dezember 2026, u. a. <a href="https://www.bundestag.de/dokumente/textarchiv/2026/kw51-de-ip-adressspeicherung-1245328" target="_blank" rel="noopener">Deutscher Bundestag</a> und <a href="https://www.beck-aktuell.de/heute-im-recht/rechtspolitik-gesetzgebung/gesetz-vorratsdatenspeicherung-bundestag-pflicht-speicherung-ip-adressen-2026-12-18" target="_blank" rel="noopener">beck-aktuell</a>; kritische Einordnung u. a. <a href="https://netzpolitik.org/2026/vorratsdatenspeicherung-bundestag-beschliesst-drei-monate-speicherfrist/" target="_blank" rel="noopener">netzpolitik.org</a>. Die eingerückte Passage ist meine fachliche Einordnung, keine Rechtsberatung.</p>
